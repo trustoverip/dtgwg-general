@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTG alignment map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a working map for a standards group, calm and exact
+   IDEA a survey sheet of three strata with the shared glossary as the core sample cutting through them
+   PICTURE three layer bands with their units, the glossary column showing how much of each it covers, and the two unwritten documents where they meet
+   COLOUR Trust Over IP logo palette: white ground, midnight and logo navy ink; one tint per source, from the logo's blues, mint and the extended palette
+   TYPE Outfit light for titles (nearest open face to the ToIP wordmark), Inter for text
+   LAYOUT laptop: title and figures, then the layer map full width; phone: title, map stacked, figures, lists */
+:root{color-scheme:light;
+--bg:#FFFFFF;--surf:#FFFFFF;--raise:#F4F8FC;--deep:#000087;--navy:#274596;
+--fg:#1D1F20;--fg2:#5B5D60;--rule:#E4E6E9;--link:#0072BE;
+--hf:#EEFCFC;--hb:#3FA9AE;--ht:#1F5458;
+--ef:#E8F4FC;--eb:#0B8BD7;--et:#0B4F7C;
+--df:#E7ECF9;--db:#1445CA;--dt:#14307F;
+--gf:#F4F6FB;--gb:#274596;--gt:#1B2F6B;
+--sf:#F3F1E8;--sb:#8F8A70;--st:#4A4630;
+--af:#FFF1E4;--ab:#E77710;--at:#8A4000;
+--cf:#FDEBE6;--cb:#CC2910;--ct:#8F1D0B;
+--zf:#ECECF7;--zb:#000087;--zt:#000087;
+--wf:#F2F3F5;--wb:#818385;--wt:#3B3D3E;
+--rf:#F8E6EA;--rb:#B43D52;--rt:#780116;
+--vf:#FBF3D9;--vb:#B9A567;--vt:#5C4F1F;
+--disp:"Outfit",-apple-system,BlinkMacSystemFont,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--body);overflow-x:clip}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:32px 0 8px}
+.kick{font:500 13px var(--body);color:var(--link);margin:0 0 6px}
+.toip{display:block;width:200px;height:auto;margin:0 0 18px}
+h1,h2{color:var(--deep)}
+h1{font:300 clamp(30px,4.4vw,40px)/1.08 var(--disp);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h2{font:400 24px/1.2 var(--disp);margin:0 0 6px;letter-spacing:-.01em}
+h3{font:500 16px/1.3 var(--disp);margin:0 0 6px}
+.lede{font-size:16px;max-width:68ch;margin:0 0 18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:0 0 18px}
+.fig{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--surf)}
+.fig b{display:block;font:300 30px/1 var(--disp);color:var(--deep)}
+.fig span{font-size:12.5px;color:var(--fg2)}
+section{padding:26px 0;border-top:1px solid var(--rule)}
+.sub{color:var(--fg2);margin:0 0 16px;max-width:72ch}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);gap:0 14px}
+.band{border:1.5px solid;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:10px;align-items:start}
+.band h3{margin:0}
+.band p{margin:2px 0 0;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;border:1px solid currentColor;border-radius:999px;padding:2px 9px;background:var(--surf)}
+.b-h{background:var(--hf);border-color:var(--hb);color:var(--ht)}
+.b-e{background:var(--ef);border-color:var(--eb);color:var(--et)}
+.b-d{background:var(--df);border-color:var(--db);color:var(--dt)}
+.b-z{background:var(--zf);border-color:var(--zb);color:var(--zt)}
+.b-w{background:var(--wf);border-color:var(--wb);color:var(--wt)}
+.b-r{background:var(--rf);border-color:var(--rb);color:var(--rt)}
+.b-v{background:var(--vf);border-color:var(--vb);color:var(--vt)}
+.gx{border-left:1.5px dashed var(--gb);border-right:1.5px dashed var(--gb);background:var(--gf);color:var(--gt);padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;justify-content:center}
+.gtop{border-top:1.5px dashed var(--gb);border-radius:8px 8px 0 0;margin-top:0}
+.gtop h3{margin:0}
+.gend{border-bottom:1.5px dashed var(--gb);border-radius:0 0 8px 8px}
+.gx b{font-weight:600}
+.lhd{align-self:end;font-size:12.5px;color:var(--fg2);padding:0 0 6px}
+.meet{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 4px;font-size:12.5px;color:var(--fg2)}
+.meet .m{border:1.5px dashed var(--cb);color:var(--ct);background:var(--cf);border-radius:6px;padding:3px 9px}
+.pill{display:inline-block;font-size:12px;border:1px solid;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.p-al{background:var(--ef);border-color:var(--eb);color:var(--et)}
+.p-si{background:var(--sf);border-color:var(--sb);color:var(--st)}
+.p-co{background:var(--af);border-color:var(--ab);color:var(--at)}
+.p-on{background:var(--gf);border-color:var(--gb);color:var(--gt)}
+.p-cu{background:var(--df);border-color:var(--db);color:var(--dt)}
+.p-st{background:var(--af);border-color:var(--ab);color:var(--at)}
+.p-mi,.p-re{background:var(--cf);border-color:var(--cb);color:var(--ct)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.tools input{font:16px var(--body);color:var(--fg);background:var(--surf);border:1px solid var(--fg2);border-radius:5px;padding:8px 10px;min-height:44px;flex:1 1 220px}
+button{font:500 13px var(--body);color:var(--fg);background:var(--surf);border:1px solid var(--fg2);border-radius:5px;padding:8px 12px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.terms{border-top:1px solid var(--rule)}
+.term{border-bottom:1px solid var(--rule)}
+.term summary{display:grid;grid-template-columns:minmax(0,1.6fr) 196px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:10px 4px;cursor:pointer;list-style:none;min-height:44px}
+.term summary::-webkit-details-marker{display:none}
+.term summary:hover{background:var(--raise)}
+.tn{font-weight:500}
+.dots{display:flex;gap:4px}
+.dot{width:24px;height:20px;border-radius:4px;border:1px solid;font:500 11px/18px var(--body);text-align:center}
+.dot.off{opacity:.25}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;padding:4px 4px 14px;font-size:13px}
+.det div{border-left:3px solid;padding:2px 0 2px 10px}
+.det .act{grid-column:1/-1;border-color:var(--fg2)}
+.det i{font-style:normal;font-size:11.5px;color:var(--fg2);display:block}
+.thead{display:grid;grid-template-columns:minmax(0,1.6fr) 196px minmax(0,1fr) minmax(0,1fr);gap:10px;padding:6px 4px;font-size:12px;color:var(--fg2)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.col{border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--surf)}
+.col h3{display:flex;justify-content:space-between;gap:8px}
+.col h3 span{font:300 22px/1 var(--disp)}
+.col ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.col li{font-size:12.5px;border:1px solid;border-radius:6px;padding:5px 8px}
+.col li small{display:block;color:inherit;opacity:.85;font-size:11.5px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gap{border:1.5px solid var(--cb);border-radius:8px;padding:12px;background:var(--surf)}
+.gap .dots{margin:6px 0}
+.gap p{margin:4px 0;font-size:13px}
+.gap .land{font-size:12.5px;color:var(--fg2)}
+.gap.oth{border-style:dashed;border-color:var(--ab)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.doc{border:1.5px dashed var(--cb);border-radius:8px;padding:14px;background:var(--cf);color:var(--ct)}
+.doc ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+ol.q{margin:0;padding-left:20px}
+ol.q li{margin:0 0 6px}
+.src{font-size:13px}
+.src li{margin:0 0 4px;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px 0 28px;border-top:1px solid var(--rule);font:400 11px var(--body);color:var(--fg2)}
+footer svg{height:22px;width:22px;flex:none}
+footer .ai{flex:1 1 420px;text-align:right}
+.note{font-size:12px;color:var(--fg2)}
+.ground{display:grid;gap:10px;margin:0 0 18px}
+.ent{border:1.5px solid var(--fg2);border-radius:14px;padding:12px 14px;background:var(--surf)}
+.ent>h3{margin:0}.ent>span,.gp>span{font-size:12.5px}
+.gpair{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.gp{border:1.5px solid;border-radius:10px;padding:10px 12px}
+.gp h3{margin:0}
+.gp ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.party{background:var(--gf);border-color:var(--gb);color:var(--gt)}
+.actor{background:var(--ef);border-color:var(--eb);color:var(--et)}
+.gact{text-align:center;font-size:12.5px;color:var(--fg2)}
+.gact .narrow{display:none}
+.gthing{border:1.5px solid var(--sb);background:var(--sf);color:var(--st);border-radius:10px;padding:10px 12px;margin-top:10px}
+.gthing h3{margin:0}.gthing>span{font-size:12.5px}
+.gtk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px;font-size:13px}
+.gtk b{display:block;font-weight:600}
+.gbelow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gb2{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--surf);font-size:13px}
+.gb2 h3{margin:0 0 2px}
+.gt summary{grid-template-columns:minmax(0,1fr) auto}
+.gt .det div{border-color:var(--fg2)}
+.applied{margin:14px 0 0;padding-left:18px;font-size:14px}
+.applied li{margin:0 0 4px}
+.wpnote{font-size:13px;color:var(--fg2);margin:12px 0 0;max-width:80ch}
+figure.flow{margin:0 0 18px}
+figure.flow svg{display:block;width:100%;max-width:900px;height:auto;color:var(--fg)}
+figure.flow figcaption{font-size:12.5px;color:var(--fg2);margin-top:6px;max-width:80ch}
+.rule{border:1.5px solid var(--gb);background:var(--gf);color:var(--gt);border-radius:8px;padding:12px 14px;margin:0 0 18px}
+.rule h3{margin:0 0 4px}
+.rule p{margin:0;font-size:14px}
+.prefix{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 18px}
+.prefix th,.prefix td{text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+.prefix th{font-weight:500;color:var(--fg2);font-size:12px}
+.prefix code,.steps code{font-size:12px;background:var(--raise);padding:1px 4px;border-radius:3px}
+ol.steps{margin:0 0 18px;padding-left:20px}
+ol.steps li{margin:0 0 10px}
+ol.steps b{font-weight:600}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.alt{border:1px dashed var(--fg2);border-radius:8px;padding:10px 12px;font-size:13px}
+.alt h3{margin:0 0 4px}
+.test{border-left:3px solid var(--ab);padding:4px 0 4px 12px;font-size:13px}
+.test ul{margin:4px 0 0;padding-left:18px}
+@media(max-width:760px){.gpair{grid-template-columns:minmax(0,1fr)}.gact{padding:2px 0}.gbelow,.gtk{grid-template-columns:minmax(0,1fr)}.gact .wide{display:none}.gact .narrow{display:inline}}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}.gsp,.lhd{display:none}.gx{border:1.5px dashed var(--gb);border-top:0;border-radius:0 0 8px 8px;margin-bottom:4px}.gtop{border-top:1.5px dashed var(--gb);border-radius:8px;margin-bottom:10px}.band{border-radius:8px 8px 0 0}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.prefix th:nth-child(3),.prefix td:nth-child(3){display:none}.band{grid-template-columns:minmax(0,1fr)}.thead{display:none}.term summary{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.det{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}footer .ai{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.term[open] .det{animation:fade .25s ease}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg role="img" aria-label="Trust Over IP Foundation" class="toip" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 420"><g><g><g><g><path fill="#274596" d="M598,204.7h-34.5v-107.4h-46.1v-30.4h126.7v30.4h-46.1v107.4h0Z"/><path fill="#274596" d="M706.9,165.1h-14.2v39.5h-34V66.8c14.2-.5,36.5-1,55.2-1,35.5,0,57.8,17.2,57.8,49.2s-9.1,33.4-23.8,41.6l32.9,48.1h-40.5l-25.3-39.5h-8.1ZM714,136.3c14.2,0,23.3-8.6,23.3-21.3s-9.1-20.3-24.8-20.3h-20.3v41h21.8v.5h0Z"/><path fill="#274596" d="M920.3,142.3c0,41-24.8,65.4-64.9,65.4s-64.4-24.3-64.4-65.4v-75.5h34.5v75.5c0,21.3,11.7,33.4,29.9,33.4s30.4-12.2,30.4-33.4v-75.5h34.5v75.5h0Z"/><path fill="#274596" d="M1046.5,103.3c-19.3-6.1-36.5-9.1-48.1-9.1s-19.3,3.5-19.3,12.2,11.1,11.1,30.4,15.2c28.4,6.1,47.1,15.2,47.1,41.6s-22.8,44.6-57.8,44.6-40-4.1-61.3-12.2l7.6-30.4c22.3,8.1,40,11.7,52.2,11.7s22.3-4.1,22.3-11.7c0-11.1-15.7-13.2-32.9-16.7-30.9-6.6-45.1-16.2-45.1-40.5s21.8-43.6,56.3-43.6,41.6,4.1,55.7,9.1l-7.1,29.9h0Z"/><path fill="#274596" d="M1144.8,204.7h-34.5v-107.4h-46.1v-30.4h126.7v30.4h-46.1v107.4h0Z"/></g><g><path fill="#274596" d="M661.3,318.2c0,43.1-29.4,72-72.5,72s-72.5-28.9-72.5-72,29.4-72,72.5-72,72.5,28.9,72.5,72ZM646.1,318.2c0-35-23.3-58.3-57.8-58.3s-57.3,23.3-57.3,58.3,23.3,58.8,57.3,58.8,57.8-23.8,57.8-58.8Z"/><path fill="#274596" d="M720.1,387.1l-43.6-93.8h15.2l36,77.5,35.5-77.5h15.2l-43.6,93.8h-14.7Z"/><path fill="#274596" d="M878.7,334.9c0,4.6,0,6.1-1,10.6h-78c2,19.3,15.7,31.9,36.5,31.9s21.8-2,34.5-5.1l2,11.1c-12.2,3.5-22.8,6.6-37,6.6-31.9,0-50.7-20.8-50.7-50.2s20.3-49.7,48.7-49.7,45.1,17.2,45.1,44.6v.2ZM799.7,334.9h66.4c0-20.3-13.2-32.9-31.9-32.9s-32.9,12.7-34.5,32.9Z"/><path fill="#274596" d="M954.7,305c-13.7,0-24.3.5-38.5,2v80.1h-14.2v-91.2c17.2-3,34.5-5.1,52.2-5.1v14.2h.5Z"/><path fill="#274596" d="M1052.6,387.1h-34.5v-137.8h34.5v137.8Z"/><path fill="#274596" d="M1192.4,298.4c0,31.4-23.3,51.2-59.8,51.2h-19.3v37.5h-34v-137.8c16.2-1,34.5-1.5,53.2-1.5,36.5,0,59.8,18.8,59.8,50.7h.1ZM1134.6,320.2c14.2,0,23.8-8.1,23.8-21.3s-10.1-21.3-23.8-21.3-14.2,0-21.3.5v42.1h21.3Z"/></g></g><path fill="#a9d9de" d="M319,9.8l100.9,58.7.4.4c-8.8-5.4-21.6-4.6-35.2,3.1l-181.2,104.3L26.1,73.2C-1.7,57.1-1.7,31.1,26.1,14.9,53.9-1.3,99.1-1.3,126.9,14.9l77.3,44,79.2-46"/><path fill="#a9d9de" d="M283.4,13c13.9-8.1,26.2-8.5,35.6-3.1"/><ellipse fill="#2687c9" cx="76.7" cy="43.9" rx="42.9" ry="24.7"/><path fill="#30509d" d="M307,321.7c0,16.2-5.4,27.4-14.7,32.9l-103.2,59.1h0c8.8-5.4,14.7-16.6,14.7-32.9v-204.8l180.9-104.3c27.4-15.9,49.8-2.7,49.8,29.7s-22.4,71.4-49.8,87.3l-77.7,45.2v87.7h0Z"/><ellipse fill="#a9d9de" cx="385.1" cy="130.5" rx="42.9" ry="24.7" transform="translate(82.8 402.4) rotate(-60.7)"/><ellipse fill="#a9d9de" cx="385.1" cy="130.5" rx="42.9" ry="24.7" transform="translate(82.8 402.4) rotate(-60.7)"/><path fill="#2687c9" d="M103.7,323.2c0,32.5,22.4,71.4,49.8,87.3,27.4,15.9,49.8,2.7,49.8-29.7v-204.8L25.8,72.8c-13.6-8.1-20.5-18.6-20.5-28.9v118.3c0,10.4,6.9,21.2,20.9,28.9l77.7,44.8v87.3h-.1Z"/><ellipse fill="#30509d" cx="154.1" cy="352.2" rx="24.7" ry="42.9" transform="translate(-152.7 120.5) rotate(-29.3)"/><path fill="#92d0d2" d="M289.4,9.5l101.6,59.1c10-4.2,19.7-4.6,26.6-1.2h0l-99.3-58"/><path fill="#92d0d2" d="M407.5,140.9l-42.5-24.7c-1.2,2.3-2.7,4.6-3.8,6.9l42.5,24.7c1.2-2.3,2.7-4.6,3.8-6.9h0Z"/><path fill="#92d0d2" d="M354.9,148.2c0,19.3,13.6,27.4,30.1,17.8,5-3.1,9.6-6.9,13.9-12l-40.6-23.9c-2.3,6.2-3.5,12-3.5,18.2h.1Z"/><path fill="#1977bc" d="M46.2,26.1c-8.1,5-12.4,11.3-12.4,17.8s4.2,12.8,12.8,17.4c5.4,3.1,11.6,5,18.2,6.2V19.9c-6.5,1.2-13.2,3.5-18.6,6.2Z"/><path fill="#1977bc" d="M72.5,19.2v49h7.7V19.2s-7.7,0-7.7,0Z"/><path fill="#3695d2" d="M5.3,43.9v118.3c0,8.8,5,17.8,15.1,25.5v-118.6c-10-7.3-15.1-16.2-15.1-25.1h0Z"/><path fill="#264593" d="M189.1,414.1q0-.2,0,0l103.2-59.1c7.7-4.6,13.2-13.9,14.3-26.6l-103.2,59.1c-1.2,12.8-6.2,21.6-14.3,26.6h0Z"/><g><line fill="none" x1="92.6" y1="354.4" x2="92.6" y2="354.4"/><line fill="none" x1="195.7" y1="295.4" x2="195.7" y2="295.4"/></g><g><line fill="none" x1="206.1" y1="311.7" x2="206.1" y2="311.7"/><line fill="none" x1="103" y1="370.8" x2="103" y2="370.8"/></g><path fill="#264593" d="M154,317c-16.6-9.6-31.2-1.5-30.1,17.8.6,11.8,3.2,17.2,3.4,17.6s0,0,0,0l40.7-23.4s0,0,0,0c-4.2-5-8.8-9.2-13.9-11.9h-.1Z"/><path fill="#264593" d="M172.6,335.2l-42.5,24.3c1.2,2.3,2.3,4.6,3.8,6.9l42.9-24.3c-1.5-2.3-2.7-4.6-4.2-6.9Z"/></g></g></svg>
+<p class="kick">Decentralized Trust Graph Working Group · Working note v0.5, 1 December 2026 · Draft for discussion, not agreed with any task force</p>
+<h1>Four layers, one system: the DTG Glossary should hold them together, and today it covers one layer, ten months out of date</h1>
+<p class="lede">The Human Trust Experience (HTX), Trust Tasks, Credentials and ZKP task forces each describe a different layer of the same system, and the First Person Project white paper tells the story across all four. Most of the work needed is in the shared glossary, and in two documents nobody has written yet. Version 0.5 adds the ZKP specification, the white paper, the RAHP toolkit and the VTI specification, and proposes how to align the terms in GitHub with Spec-Up-T.</p>
+<div class="figs" id="figs"></div>
+</header>
+
+<section aria-labelledby="s-map">
+<h2 id="s-map">How the layers fit, and what the glossary covers</h2>
+<p class="sub">Each band is one group's layer and its core units. The dashed column is the DTG Glossary. Red dashed tags mark where the layers meet in documents that do not exist yet.</p>
+<div class="map" id="map"></div>
+<p class="wpnote">The First Person Project white paper (version 2.0, 3 November 2026) is not a layer. It tells the story across all four, and most people outside the working group will learn the terms from it, so its wording matters as much as the specifications'. The RAHP toolkit is not a layer either: it assesses risk across all four. It has a vocabulary of its own (risk, control, guardrail, assurance test, finding), and its records use every layer's terms, some of them now retired. The VTI specification (Working Draft 0.2.0) is the umbrella: it composes the layers into a running system and owns the requirements no single component can establish. Its glossary links only the ToIP Main Glossary, and it uses none of the seven credential names.</p>
+</section>
+
+<section aria-labelledby="s-ground">
+<h2 id="s-ground">Common ground: who has the say, and who does the work</h2>
+<p class="sub">The groups use entity, party and node in ways that do not fit together. The ToIP Main Glossary already carries the eSSIF-Lab terms that separate them: a party has objectives and the say but does not act itself; an actor does the work, and an agent is an actor acting for a party, its principal. The same glossary separates things, man-made or natural, from both. This is a proposal, not agreed.</p>
+<div class="ground" role="img" aria-label="An entity is a party, an actor or a thing. Parties: a natural person; an organisation, including a verifiable trust community, which may be socially mandated, with legal standing an optional attribute; and a natural thing where it is recognised. Actors act for parties: a person acting, a trust agent or AI agent, a device. Things are man-made or natural: active man-made things act as actors; natural things can be parties where recognised, but never actors. Governing body is a role, not a kind of entity.">
+<div class="ent"><h3>Entity</h3><span>Someone or something known to exist</span>
+<div class="gpair">
+<div class="gp party"><h3>Party</h3><span>Has objectives and the say; does not act itself</span><ul><li>Natural person (Runa)</li><li>Organisation, including a VTC: may be socially mandated, with legal standing an optional attribute it asserts</li><li>Natural thing, where recognised (open question)</li></ul></div>
+<div class="gact"><span class="wide">&larr; acts for</span><span class="narrow">&uarr; acts for</span></div>
+<div class="gp actor"><h3>Actor</h3><span>Can act; never an organisation</span><ul><li>Person acting (Linus, for the community)</li><li>Trust agent or AI agent</li><li>Device: an active man-made thing</li></ul></div>
+</div>
+<div class="gthing"><h3>Thing</h3><span>Neither a natural person nor an organisation</span>
+<div class="gtk"><div><b>Man-made</b>Active things, such as devices and drones, act as actors. Passive things, such as a chair, are only subjects of claims.</div><div><b>Natural</b>Rivers, forests, animals. Usually subjects of claims. Can be a party where recognised, legally (Te Awa Tupua, the Whanganui River) or socially, but never an actor: whoever speaks for it acts as its agent.</div></div></div>
+</div>
+<div class="gbelow">
+<div class="gb2"><h3>Role</h3>A part played in a context: applicant, administrator, issuer, holder, and <b>governing body</b>, held by whichever party or set of parties governs a community. Not a kind of entity.</div>
+<div class="gb2"><h3>DTG node</h3>How the graph represents an entity. Its type should say whether it is a party, an actor acting for a named principal, or a thing.</div>
+</div>
+</div>
+<div class="terms" id="gterms"></div>
+<h3 style="margin-top:16px">Applied to member onboarding</h3>
+<ul class="applied">
+<li>The community is a party. It cannot act, so its trust agent and its administrator act for it. The single "Community / system" lane merges the party with its actors.</li>
+<li>Runa is a party who also acts for herself, through her own trust agent.</li>
+<li>Linus is a person acting as the community's agent. The authority he acts under is not shown.</li>
+<li>The governing body is a role, held by members acting under their rules or by a party they choose. It appears in neither the swimlane nor the ceremony definition.</li>
+</ul>
+<p class="note">Placing DTG terms in this model is Claude's reading. Legal standing for a VTC, and recognising a natural thing as a party, are open questions for discussion (see questions to settle). The ToIP Main Glossary contradicts itself here: its "thing" entry says a thing "cannot be a party", while its "natural thing" entry says natural things "recognized to have legal rights" can be parties. "A party does not act" reads oddly to designers: HTX can keep saying "person" in text people read, while the glossary records the mapping.</p>
+</section>
+
+<section aria-labelledby="s-terms">
+<h2 id="s-terms">Term by term: where the groups agree and where they don't</h2>
+<p class="sub">Coloured boxes show which sources use a term: H for human experience, T for Trust Tasks, C for Credentials, Z for the ZKP specification, W for the white paper, R for the Risk Assessment and Harms Prevention (RAHP) toolkit and V for the VTI specification. Select a term to see each meaning and the action needed. Terms read before v0.5 show Z, W, R and V only where those sources add something.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Find a term" aria-label="Find a term">
+<div id="filters" role="group" aria-label="Filter by alignment"></div>
+</div>
+<div class="thead"><span>Term</span><span>Layers</span><span>Alignment</span><span>In the DTG Glossary</span></div>
+<div class="terms" id="terms"></div>
+<p class="note" id="count"></p>
+</section>
+
+<section aria-labelledby="s-gloss">
+<h2 id="s-gloss">The glossary work, as a board</h2>
+<p class="sub">What it takes to make the DTG Glossary the place the groups align: catch up with the Credentials specification, then add the terms the groups share.</p>
+<div class="board" id="board"></div>
+</section>
+
+<section aria-labelledby="s-gaps">
+<h2 id="s-gaps">Critical gaps no group owns yet</h2>
+<p class="sub">Each card shows the layers the gap cuts across and where it would naturally land. Dashed cards are open questions rather than unowned work.</p>
+<div class="gaps" id="gaps"></div>
+</section>
+
+<section aria-labelledby="s-meet">
+<h2 id="s-meet">Where the groups meet: two documents not yet written</h2>
+<p class="sub">Most critical gaps land in these two places. Bringing HTX, risk and harms, and both specification task forces together before they are drafted lets these be designed in rather than reconciled afterwards.</p>
+<div class="two" id="docs"></div>
+</section>
+
+<section aria-labelledby="s-plan">
+<h2 id="s-plan">Proposed approach: one home per term, in GitHub with Spec-Up-T</h2>
+<p class="sub">A proposal for the working group, not agreed. It uses only what Spec-Up-T already does: term files, <code>[[def]]</code>, <code>[[ref]]</code>, <code>[[xref]]</code> to link to a term in another specification, and <code>[[tref]]</code> to copy another specification&#8217;s definition in, with local aliases and a note below it.</p>
+<div class="rule"><h3>The rule</h3><p>Every term has exactly one owner, the group whose layer it belongs to. Only the owner defines it. Everyone else links to it, or copies it in unchanged with a usage note. Words that collide get qualified names, and the bare word becomes a usage note pointing to them.</p></div>
+<figure class="flow">
+<svg viewBox="0 0 880 404" role="img" aria-label="Each owning specification and the ToIP Main Glossary feed their terms into a new DTG Glossary repository by transclusion. The specifications cross-reference shared terms back from it, and readers such as the white paper, HTX patterns and the RAHP toolkit link to it. The Google doc is frozen and points to it." font-family="Inter, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.3">
+<rect x="16" y="16" width="190" height="58" rx="8" style="fill:var(--df);stroke:var(--db)"/>
+<rect x="236" y="16" width="190" height="58" rx="8" style="fill:var(--ef);stroke:var(--eb)"/>
+<rect x="456" y="16" width="190" height="58" rx="8" style="fill:var(--zf);stroke:var(--zb)"/>
+<rect x="676" y="16" width="188" height="58" rx="8" style="fill:var(--surf)"/>
+<rect x="16" y="172" width="848" height="100" rx="10" stroke-width="1.8" style="fill:var(--gf);stroke:var(--gb)"/>
+<rect x="32" y="210" width="264" height="48" rx="6" style="fill:var(--surf);stroke:var(--gb)"/>
+<rect x="308" y="210" width="264" height="48" rx="6" style="fill:var(--surf);stroke:var(--gb)"/>
+<rect x="584" y="210" width="264" height="48" rx="6" style="fill:var(--surf);stroke:var(--gb)"/>
+<rect x="16" y="332" width="268" height="56" rx="8" style="fill:var(--surf)"/>
+<rect x="306" y="332" width="268" height="56" rx="8" style="fill:var(--surf)"/>
+<rect x="596" y="332" width="268" height="56" rx="8" stroke-dasharray="5 4" style="fill:var(--surf)"/>
+<line x1="96" y1="74" x2="96" y2="170" marker-end="url(#ah)"/>
+<line x1="316" y1="74" x2="316" y2="170" marker-end="url(#ah)"/>
+<line x1="536" y1="74" x2="536" y2="170" marker-end="url(#ah)"/>
+<line x1="770" y1="74" x2="770" y2="170" marker-end="url(#ah)"/>
+<line x1="146" y1="172" x2="146" y2="76" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<line x1="366" y1="172" x2="366" y2="76" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<line x1="586" y1="172" x2="586" y2="76" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<line x1="150" y1="272" x2="150" y2="330" marker-end="url(#ah)"/>
+<line x1="440" y1="272" x2="440" y2="330" marker-end="url(#ah)"/>
+<line x1="730" y1="272" x2="730" y2="330" marker-end="url(#ah)"/>
+</g>
+<g fill="currentColor" font-size="13" text-anchor="middle">
+<text x="111" y="40" font-weight="600">Credentials spec</text><text x="111" y="60" font-size="12">owns credential terms</text>
+<text x="331" y="40" font-weight="600">Trust Tasks spec</text><text x="331" y="60" font-size="12">owns exchange terms</text>
+<text x="551" y="40" font-weight="600">ZKP spec</text><text x="551" y="60" font-size="12">owns proof terms</text>
+<text x="770" y="40" font-weight="600">ToIP Main Glossary</text><text x="770" y="60" font-size="12">entity, party, actor, principal</text>
+<text x="440" y="196" font-weight="600" font-size="14">DTG Glossary: a new Spec-Up-T repository</text>
+<text x="164" y="230" font-size="12">tref: each owner&#8217;s terms,</text><text x="164" y="247" font-size="12">copied in with a usage note</text>
+<text x="440" y="230" font-size="12">def: shared and HTX terms</text><text x="440" y="247" font-size="12">party, relationship, trust flow</text>
+<text x="716" y="230" font-size="12">crosswalk page, and notes</text><text x="716" y="247" font-size="12">for words that collide</text>
+<text x="150" y="356" font-weight="600">White paper, HTX patterns</text><text x="150" y="376" font-size="12">link to glossary entries</text>
+<text x="440" y="356" font-weight="600">RAHP toolkit, other DTG work</text><text x="440" y="376" font-size="12">xref or link</text>
+<text x="730" y="356" font-weight="600">Google doc glossary</text><text x="730" y="376" font-size="12">frozen, points to the repository</text>
+</g>
+<g fill="currentColor" font-size="12">
+<text x="90" y="128" text-anchor="end">tref</text><text x="310" y="128" text-anchor="end">tref</text><text x="530" y="128" text-anchor="end">tref</text><text x="764" y="128" text-anchor="end">tref</text>
+<text x="152" y="128">xref</text><text x="372" y="128">xref</text><text x="592" y="128">xref</text>
+<text x="156" y="306">link</text><text x="446" y="306">xref</text><text x="736" y="306">replaces</text>
+</g>
+</svg>
+<figcaption>Solid arrows: definitions flow down from the specification that owns them, copied into the glossary with Spec-Up-T&#8217;s <code>[[tref]]</code>. Dashed arrows: each specification links back to shared terms with <code>[[xref]]</code> instead of redefining them. HTX has no specification, so its terms are defined in the glossary itself. The ZKP specification already works this way with Credentials; the Credentials and Trust Tasks specifications cross-reference only the ToIP Main Glossary today.</figcaption>
+</figure>
+<h3>Where each term lives</h3>
+<table class="prefix">
+<thead><tr><th>Kind of term</th><th>Defined in</th><th>In the DTG Glossary as</th><th>Approved by</th></tr></thead>
+<tbody>
+<tr><td>Credential layer (VMC, correlation scope, DTG node)</td><td><code>dtgwg-cred-spec</code></td><td><code>cred-*.md</code>, one <code>[[tref: DTG_CRED, …]]</code> line</td><td>Credentials task force</td></tr>
+<tr><td>Exchange layer (trust task, Trust Ceremony, verdict)</td><td><code>dtgwg-trust-tasks-spec</code></td><td><code>tt-*.md</code>, tref</td><td>Trust Tasks task force</td></tr>
+<tr><td>Proof layer (disclosure set, nullifier, construction record)</td><td><code>dtgwg-zkp-spec</code></td><td><code>zkp-*.md</code>, tref, only for terms other groups use</td><td>ZKP task force</td></tr>
+<tr><td>Human layer (trust moment, trust flow, design persona)</td><td>The DTG Glossary itself</td><td><code>htx-*.md</code>, <code>[[def]]</code></td><td>HTX task force</td></tr>
+<tr><td>Shared (relationship, governing body, usage notes)</td><td>The DTG Glossary itself</td><td><code>dtg-*.md</code>, <code>[[def]]</code></td><td>Glossary editors, with the groups concerned</td></tr>
+<tr><td>Cross-ToIP (entity, party, actor, principal, witness)</td><td>ToIP Main Glossary</td><td><code>toip-*.md</code>, tref, with a DTG note</td><td>ToIP Concepts and Terminology WG</td></tr>
+</tbody></table>
+<p class="note">File prefixes are a convention, not a Spec-Up-T feature. A GitHub CODEOWNERS file can match them (for example <code>spec/terms-definitions/htx-*</code>), so the owning task force is asked to review every change to its terms.</p>
+<h3>Steps</h3>
+<ol class="steps">
+<li><b>Agree the rule</b> at a DTGWG meeting, with the owner table above. Decision needed before anything else.</li>
+<li><b>Create <code>trustoverip/dtgwg-glossary</code></b> from the Spec-Up-T starter pack. Seed it from the Credentials terms folder (51 files, current), not from the Google doc, which is ten months behind. Freeze the Google doc with a pointer: its own header says it will move to Spec-Up-T.</li>
+<li><b>Turn the copies into references.</b> The Credentials terms folder already repeats nearly the whole DTG Glossary. Credentials keeps the terms it owns; the glossary trefs them; the shared and human-layer terms move to the glossary, and Credentials xrefs them.</li>
+<li><b>Add the usage notes and the crosswalk.</b> One entry per colliding word (flow, step, party, witness, ceremony, guardian, registry and the others on this page), and a crosswalk page with one row per concept and one column per layer.</li>
+<li><b>Connect every specification.</b> Each adds the glossary as an external specification in <code>specs.json</code>, keeps only its own definitions, and xrefs the rest. The ZKP specification already does this with Credentials.</li>
+<li><b>Set up the change process.</b> A &#8220;term proposal&#8221; issue form (term, owner, layer, sources, collisions checked), a label per task force, and review by CODEOWNERS. A small check in GitHub Actions lists term names defined in more than one repository; Spec-Up-T has no conflict check of its own, so this would be custom.</li>
+<li><b>Pin versions.</b> Run &#8220;collect external references&#8221; in the render workflow on a schedule so copied definitions stay current. Freeze a glossary snapshot at each working group milestone. Each specification states the minimum glossary version it relies on, as ZKP already does for Credentials.</li>
+<li><b>Bring the readers in.</b> The white paper&#8217;s next version links its DTG terms to glossary entries and drops retired wording (&#8220;persona DID&#8221;, a VDC that &#8220;delegates authority&#8221;). HTX patterns and the RAHP toolkit link the same way.</li>
+</ol>
+<h3>How people can contribute, with or without GitHub</h3>
+<p class="sub">GitHub stays the single master copy. People who prefer a Google Doc comment there, and a named comment steward carries their comments into GitHub.</p>
+<table class="prefix">
+<thead><tr><th>Who</th><th>Where they work</th><th>How it reaches the glossary</th></tr></thead>
+<tbody>
+<tr><td>Readers</td><td>The published web glossary on GitHub Pages, rebuilt on every change</td><td>Nothing needed</td></tr>
+<tr><td>People comfortable with GitHub</td><td>Term files, GitHub&#8217;s own editor (the pencil icon), or the <a href="https://trustoverip.github.io/spec-up-t-website/docs/getting-started/spec-up-t-editor/intro">Spec-Up-T Editor</a> in the browser</td><td>A pull request, reviewed by the owning task force</td></tr>
+<tr><td>People who prefer Google Docs</td><td>A dated Google Doc made from each frozen version, open for comments during a review round</td><td>The comment steward opens a GitHub issue for each comment, links back to it and records who raised it</td></tr>
+<tr><td>Anyone proposing a new term</td><td>A short form: a GitHub issue form, or a Google Form for people without an account</td><td>Becomes a term-proposal issue</td></tr>
+</tbody></table>
+<div class="test"><b>What ToIP tooling does today</b> (checked 1 December 2026)
+<ul>
+<li><b>GitHub Pages:</b> built in. Spec-Up-T&#8217;s starter workflow renders and deploys the glossary; the ToIP Main Glossary is published this way.</li>
+<li><b>An editable wiki:</b> no longer supported. The old wiki-to-glossary tooling in <a href="https://github.com/trustoverip/ctwg">trustoverip/ctwg</a> and the <code>tt</code> tool were archived in 2022, and ToIP&#8217;s Terminology Governance Guide records that wiki-based source management was dropped in 2024. The ToIP Confluence wiki can still host a pointer page.</li>
+<li><b>Google Docs:</b> one way only. Spec-Up-T exports a Word file (the <code>todocx</code> workflow option, with a download button on the web page), which opens as a Google Doc. Nothing brings edits or comments back, which is why the steward is needed.</li>
+<li><b>Make a new Doc each round</b> rather than overwriting one: replacing a document&#8217;s content tends to detach or lose the comments attached to its text. Automating the upload would need a custom GitHub Action and a Google service account from ToIP.</li>
+</ul></div>
+<h3>Options considered</h3>
+<div class="alts">
+<div class="alt"><h3>Make the Credentials specification the glossary</h3>It already holds the terms. But it would put HTX, Trust Tasks and ZKP terms under the Credentials task force, and readers would look for human-layer terms in a credential specification.</div>
+<div class="alt"><h3>Put everything in the ToIP Main Glossary</h3>It is the long-term home for terms used beyond the DTG, but it is broad and slower to change. Promote mature terms there instead, and tref them back.</div>
+<div class="alt"><h3>Keep the Google doc</h3>No owner, no review, no link from the specifications, and already ten months behind the Credentials specification.</div>
+</div>
+<div class="test"><b>To test before step 2</b>
+<ul>
+<li>Whether a tref of a term that is itself a tref renders correctly (the ToIP Main Glossary trefs from other glossaries, so it probably does).</li>
+<li>Whether one term file can add a local note below a tref, as the Spec-Up-T cheat sheet says, in the current release.</li>
+<li>How well the Word export keeps term links and definitions readable once opened as a Google Doc.</li>
+<li>Which <code>external_specs</code> form to use: the live DTG repositories use objects with <code>gh_page</code>, <code>url</code> and <code>terms_dir</code>, while the documentation shows a shorter form.</li>
+</ul></div>
+</section>
+
+<section aria-labelledby="s-q">
+<h2 id="s-q">Questions to settle</h2>
+<ol class="q" id="qs"></ol>
+</section>
+
+<section aria-labelledby="s-src">
+<h2 id="s-src">Sources</h2>
+<ul class="src">
+<li>DTG Glossary, export of 30 November 2026 (internally dated 24 January 2026), official home on the <a href="https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/442073089/DTG+Glossary">ToIP wiki</a>. Checked on 30 November 2026: identical to the live Google doc, which still carries four open comments from 11 February 2026.</li>
+<li>DTG Credentials Core Specification, Working Draft 0.7.0: <a href="https://github.com/trustoverip/dtgwg-cred-spec">trustoverip/dtgwg-cred-spec</a> (terms folder, header, context file and body).</li>
+<li>Trust Tasks framework specification, Working Draft 0.7.0: <a href="https://trusttasks.org/SPEC.md">trusttasks.org/SPEC.md</a>.</li>
+<li>HTX taxonomy D1 (ToIP Confluence, read as close paraphrase) and the <a href="https://github.com/trustoverip/dtgwg-htx-tf">HTX task force repository</a>, edition 1.</li>
+<li><a href="https://glossary.trustoverip.org/">ToIP Main Glossary</a>, re-read 30 November 2026 for entity, party, actor, action, agent, principal, role, node and governing body, and on 1 December for thing, man-made thing, natural thing, organization, legal entity, guardian, dependent and delegatee; and the <a href="https://essif-lab.github.io/framework/docs/terms/party">eSSIF-Lab framework</a>, their source.</li>
+<li>The archived <a href="https://github.com/trustoverip/yoma/wiki">yoma terms wiki</a> (2022), read 1 December 2026: it defers entity, party, organization and community to eSSIF-Lab, and defines governing authority as a role.</li>
+<li>Credentials task force <a href="https://github.com/trustoverip/dtgwg-cred-tf/discussions/36">discussion #36</a>, "Specifying DTG Node Types in DTG Credentials" (@talltree, June 2026), read as a summary.</li>
+<li>DTG Zero-Knowledge Proof Specification, Working Draft (header dated 21 September 2026), <a href="https://github.com/trustoverip/dtgwg-zkp-spec">trustoverip/dtgwg-zkp-spec</a> at commit a8ff492 (24 November 2026): all 27 term files, introduction, integration section, and term usage in the body. Read 1 December 2026.</li>
+<li>The First Person Project White Paper, version 2.0 (3 November 2026): Parts Two to Seven and Ten, the conclusion and Appendix B, read 1 December 2026; figures not read.</li>
+<li><a href="https://trustoverip.github.io/spec-up-t-website/">Spec-Up-T documentation</a> (cheat sheet, term references, external term references; read 1 December 2026), the <a href="https://github.com/trustoverip/ctwg-terminology-governance-guide">ToIP Terminology Governance Guide</a> (source management and history chapters), the archived <a href="https://github.com/trustoverip/ctwg">ctwg</a> and <a href="https://github.com/trustoverip/tt">tt</a> repositories, and the <code>specs.json</code> files of the Credentials, Trust Tasks, ZKP and <a href="https://github.com/trustoverip/ctwg-main-glossary">ToIP Main Glossary</a> repositories.</li>
+<li>VTI specification, Working Draft 0.2.0, <a href="https://github.com/trustoverip/dtgwg-vti-spec">trustoverip/dtgwg-vti-spec</a> at commit 8e6b017 (30 November 2026): all 48 term files, the terminology introduction, and term usage in the body; read 1 December 2026.</li>
+<li>RAHP toolkit, <a href="https://github.com/trustoverip/dtgwg-rahp-tf">trustoverip/dtgwg-rahp-tf</a> at commit a8f0e5a (27 November 2026): method/vocabularies.yaml, method/lifecycle.yaml, README, docs and the data files; read 1 December 2026.</li>
+</ul>
+</section>
+
+<footer>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 500 500"><g><g><path fill="#a9d9de" d="M364.5,28.4l113.7,66.1.5.5c-10-6.1-24.3-5.2-39.6,3.5l-204.1,117.5L34.5,99.9c-31.2-18.2-31.2-47.4,0-65.8,31.4-18.2,82.3-18.2,113.7,0l87.1,49.6,89.2-51.8"/><path fill="#a9d9de" d="M324.4,31.9c15.6-9.2,29.5-9.6,40.1-3.5"/><ellipse fill="#2687c9" cx="91.6" cy="66.8" rx="48.3" ry="27.8"/><path fill="#30509d" d="M351,379.8c0,18.2-6.1,30.9-16.5,37l-116.3,66.6h0c10-6.1,16.5-18.7,16.5-37v-230.7l203.8-117.5c30.9-17.9,56.1-3.1,56.1,33.5s-25.2,80.5-56.1,98.4l-87.5,50.9v98.8h0Z"/><ellipse fill="#a9d9de" cx="439" cy="164.3" rx="48.3" ry="27.8" transform="translate(80.8 466.7) rotate(-60.7)"/><ellipse fill="#a9d9de" cx="439" cy="164.3" rx="48.3" ry="27.8" transform="translate(80.8 466.7) rotate(-60.7)"/><path fill="#2687c9" d="M122,381.5c0,36.6,25.2,80.5,56.1,98.4,30.9,17.9,56.1,3.1,56.1-33.5v-230.7L34.2,99.4c-15.3-9.2-23.1-20.9-23.1-32.6v133.2c0,11.8,7.8,23.9,23.5,32.6l87.5,50.5v98.4h-.1Z"/><ellipse fill="#30509d" cx="178.7" cy="414.2" rx="27.8" ry="48.3" transform="translate(-179.8 140.5) rotate(-29.3)"/><path fill="#92d0d2" d="M331.2,28l114.4,66.6c11.3-4.8,22.2-5.2,30-1.4h0l-111.8-65.3"/><path fill="#92d0d2" d="M464.2,176l-47.9-27.8c-1.4,2.6-3.1,5.2-4.3,7.8l47.9,27.8c1.4-2.6,3.1-5.2,4.3-7.8h0Z"/><path fill="#92d0d2" d="M405,184.3c0,21.7,15.3,30.9,34,20,5.7-3.5,10.9-7.8,15.6-13.5l-45.7-26.9c-2.6,7-4,13.5-4,20.5h.1Z"/><path fill="#1977bc" d="M57.1,46.8c-9.2,5.7-13.9,12.7-13.9,20s4.8,14.4,14.4,19.6c6.1,3.5,13,5.7,20.5,7v-53.7c-7.4,1.4-14.8,4-20.9,7Z"/><path fill="#1977bc" d="M86.8,39v55.2h8.7v-55.2s-8.7,0-8.7,0Z"/><path fill="#3695d2" d="M11.1,66.8v133.2c0,10,5.7,20,17,28.8V95.2c-11.3-8.3-17-18.2-17-28.3h0Z"/><path fill="#264593" d="M218.2,483.8q0-.2,0,0l116.3-66.6c8.7-5.2,14.8-15.6,16.1-30l-116.3,66.6c-1.4,14.4-7,24.3-16.1,30h0Z"/><g><line fill="none" x1="109.4" y1="416.6" x2="109.4" y2="416.6"/><line fill="none" x1="225.6" y1="350.1" x2="225.6" y2="350.1"/></g><g><line fill="none" x1="237.4" y1="368.5" x2="237.4" y2="368.5"/><line fill="none" x1="121.2" y1="435.1" x2="121.2" y2="435.1"/></g><path fill="#264593" d="M178.6,374.5c-18.7-10.9-35.1-1.7-34,20,.7,13.3,3.6,19.3,3.8,19.8s0,0,0,0l45.8-26.4s0,0,0,0c-4.8-5.7-10-10.4-15.6-13.5h-.1Z"/><path fill="#264593" d="M199.6,395l-47.9,27.4c1.4,2.6,2.6,5.2,4.3,7.8l48.3-27.4c-1.7-2.6-3.1-5.2-4.8-7.8Z"/></g></g></svg>
+<span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span>
+<span class="ai">AI transparency: drafted by Claude Opus 5.5 (Anthropic) as author, under the direction of Nicky Hickman, author of record, who is responsible for the content (Regulation (EU) 2024/1689, Art. 50). Analysis and groupings are readings for the working group to test.</span>
+</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const strip=s=>String(s).replace(/^(HTX|Trust Tasks|Credentials|HTX edition 1|HTX and risk work|ZKP|White paper|RAHP|VTI): /,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AL={al:'Aligned',si:'Similar, different words',co:'Same word, different meaning',on:'One group only'};
+const GL={cu:'Current',st:'Out of date',mi:'Missing',re:'Retire'};
+
+const figs=[['5','terms to retire from the glossary'],['6','Credentials terms to add'],['27','glossary entries to update'],['20','shared terms to add from Trust Tasks and HTX'],['29','terms added from the ZKP and VTI specifications, white paper and RAHP'],['33','words with different meanings, up 20'],['7','critical gaps no group owns']];
+$('#figs').innerHTML=figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
+
+const bands=[
+ {c:'b-h',n:'Human experience',g:'HTX task force',d:'What each party understands, decides and feels',u:['Trust moment','Trust flow','Trust pattern','Relationship','Party','Threshold and routine ceremony']},
+ {meet:['Mapping trust flows to ceremonies: no rule or owner','When a person must be involved: left to governance']},
+ {c:'b-e',n:'Exchange and decision',g:'Trust Tasks task force',d:'What is exchanged, and how a change is decided',u:['Trust task','Trust Ceremony','Enactment','Stage gates','Verdict','Outcome evidence']},
+ {meet:['Ceremony definitions: content deferred','Core trust task protocols specification: not written']},
+ {c:'b-d',n:'Durable claims',g:'Credentials task force',d:'What stays true after the exchange: the graph',u:['Entity and node','Edge','Seven credential types','Correlation scope','Trust agent','Trust community and network']},
+ {meet:['Where the identifier commitment lives: proposed by ZKP (WG-14), no home yet in Credentials']},
+ {c:'b-z',n:'Private proofs',g:'ZKP task force',d:'What can be shown about the graph without revealing it',u:['Construction record','Gadget','Disclosure set','Does not establish','Adversary and horizon','Nullifier']}
+];
+const gcells=[
+ ['Human experience','Not covered','No HTX term has an entry yet'],
+ ['Exchange and decision','Not covered','Only a link to the ToIP meaning of trust task'],
+ ['Durable claims','Covered, out of date','Dated 24 January 2026: 5 retired terms, 6 missing, 27 to update'],
+ ['Private proofs','Not covered','ZKP defines 27 terms in its own repository and cross-references Credentials']
+];
+let m=`<div class="lhd">Layer and group</div><div class="gx gtop"><h3>DTG Glossary</h3><span>The place to align</span></div>`;
+let gi=0;
+bands.forEach((b,i)=>{
+ if(b.meet){m+=`<div class="meet">Meet at: ${b.meet.map(x=>`<span class="m">${esc(x)}</span>`).join('')}</div><div class="gx gsp" aria-hidden="true"></div>`;return;}
+ const c=gcells[gi++];
+ m+=`<div class="band ${b.c}"><div><h3>${esc(b.n)}</h3><p>${esc(b.g)}</p><p>${esc(b.d)}</p></div><div class="chips">${b.u.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`;
+ m+=`<div class="gx${gi===gcells.length?' gend':''}"><span>In the glossary:</span><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div>`;
+});
+$('#map').innerHTML=m;
+
+const T=[
+ ["Flow", "ht", "co", "mi", "HTX: a trust flow is 3 to 7 steps, one job, one party.", "Trust Tasks: the trust tasks a ceremony exchanges, across several parties.", "Credentials: not used.", "Highest priority. Say \"trust flow\" or \"ceremony flow\"; agree the mapping rule before HTX maps flows to ceremonies.", "", "", "", ""],
+ ["Step", "ht", "co", "mi", "HTX: a human action in a trust flow.", "Trust Tasks: one exchange or one party's decision within an enactment.", "Not used.", "Say \"flow step\" or \"enactment step\". One can span several of the other.", "", "", "", ""],
+ ["Party and entity", "htcrv", "co", "mi", "HTX: includes people acting with help or for others, and things; may have no identifier.", "Trust Tasks: \"each party is identified by a Verifiable Identifier\".", "Credentials: entity, represented by a node; representation from an external mandate is not expressed by a delegation credential.", "Ground in the ToIP Main Glossary (see common ground): a party has the say, actors act for it, a protocol party has an identifier. Reword the Credentials definition of entity. Record who controls an identifier separately from whom it identifies. Links to risk and harms work on coercion and attorney abuse. RAHP's \"actor\" is close to the ToIP \"party\"; align it when the entity model is agreed.", "", "", "RAHP: \"bad actor\" personas include organisations (a state security directorate, a collective). RAHP issue #73 proposes splitting role (a governance-framework function) from actor (a party who takes roles).", "VTI: a \"subject\" is \"the party an access control entry names\", and \"a client, a device and a software agent are each subjects\"; an \"operator\" is \"the human or organisation responsible for running a node\"."],
+ ["Node and node type", "cwv", "co", "st", "HTX: not used.", "Trust Tasks: not used.", "Credentials and DTG Glossary: a node represents an entity; persons, devices, AI agents and communities, in one list that mixes parties and actors. A node-type property is proposed in Credentials discussion #36.", "Define a node by reference to entity; the node type says whether it is a party, or an actor acting for a named principal. The white paper gives a third list; the Credentials list says \"AI agents\" and is open-ended. Agree one list, kept in one place.", "", "White paper: six node types: person, device, service, agent, VTC and VTN. The first four are \"atomic\"; the last two aggregate them. Its agent type is \"a software program capable of autonomous action that can accept delegated authority to act on behalf of its controller\".", "", "VTI: nodes are VTAs, VTCs and VTNs, with \"service DIDs\"; a VTC is \"a community authority… the node that decides who is a member\", provisioned on top of a VTA."],
+ ["Governing body", "htcwr", "si", "mi", "HTX: the governance framework in force.", "Trust Tasks: leaves human approval to governance.", "Credentials: communities and networks are governed; no governing body role.", "Add, linking the ToIP Main Glossary. Decide whether it is a role in ceremony definitions.", "", "White paper: any group or organisation \"of any size or structure\" can serve as a governing body; it also says \"governing authority\".", "RAHP: an \"authorised body\" or competent authority accepts residual risk; who that is in the DTG is undecided (GAP-3.1).", ""],
+ ["Delegation and authority", "htczwrv", "co", "mi", "HTX: one idea, \"give authority and bound it\".", "Trust Tasks: two other senses. \"Authority\" names the issuer party in a ceremony (\"the changing authority\") and whoever owns a private Type URI; \"delegation\" appears as the DID key purpose capabilityDelegation. It also says \"authorization is distinct from identity and proof\" and leaves the authorization decision to the consumer.", "Credentials: two credentials. Delegation (VDC) is acting in another's name; authority (VAC) is acting as yourself within a scope.", "Split HTX's pattern in two. Add both credentials to the glossary. The white paper's VDC wording contradicts the Credentials rule that \"a VDC expresses delegation, not authority\". Propose the fix for its next version. Credentials says \"delegate\"; the white paper and the ToIP Main Glossary say \"delegatee\": pick one and alias the other. Add a usage note: in the VAC sense, authority is what a subject may do as itself; qualify Trust Tasks' role and URI senses, and capabilityDelegation (a DID key purpose, not a VDC). RAHP's machine-agent definition needs the same split. VTI's \"by no other means\" leaves no place for the Credentials VDC: the two specifications must agree where delegation lives.", "ZKP: separate records for a delegation chain (VDC, \"agent acts for a member\") and an authority chain (VAC, an agent or device \"acts as itself\"); keeps the grant apart from its use.", "White paper: the VDC is used to \"delegate authority for trust tasks\", from a \"delegator\" to a \"delegatee\". Trust registries also \"delegate\" when one has hierarchical authority over another.", "RAHP: a machine agent is \"a non-human actor operating under delegated authority\", which merges the two. \"Authority\" also means who may accept a risk (RAHP issues #43 and #44, open).", "VTI: \"Delegation is not authority\". A delegate is \"a subject acting for another — a client, a device or a software agent\", and \"delegation is expressed as an access control entry and by no other means\"."],
+ ["Persona", "hczwrv", "co", "st", "HTX: persona selection, and also design personas in journey maps.", "Not used.", "Credentials: an identity a person (or their delegate) controls to manage correlation; ordinarily a \"directed\" identifier.", "Keep the Credentials meaning; say \"design persona\" for archetypes. Update the glossary: persona DIDs are retired. Map the white paper's options to correlation scope: pairwise DID to pairwise, private persona to directed, public persona to public. Credentials says a persona is ordinarily directed, so check whether a public persona counts as one. \"Persona DID\" is a retired term. RAHP's analytical persona is a third sense: name it, and keep it apart from both the Credentials persona and HTX's design persona.", "ZKP: uses the Credentials meaning, by cross-reference.", "White paper: \"a verifiable identifier... and the set of identity data bound to\" it. A \"private persona\" is for intentional correlation in chosen contexts; a \"public persona\" works in any context and may still be a pseudonym. Pairwise DIDs are \"one-time pseudonyms\", not personas. The VPC asserts \"a persona DID\".", "RAHP: an \"analytical instrument, not marketing or UX proto-personas\", of four types: legitimate user, machine agent, bad actor and edge case. Its register includes AI agents and organisations (a state security directorate).", "VTI: a \"persona DID\" is \"a person's own identity, under which the person, through their VTA, acts as themselves\", close to the white paper's public persona, under a name Credentials has retired."],
+ ["Agent and trust agent", "htczwrv", "co", "cu", "HTX: a delegate, often an AI agent.", "Trust Tasks: an agent executing a delegated task.", "Credentials: the VTA, the software that represents a node, including a person's own app.", "An agent is an actor acting for a party, its principal (ToIP Main Glossary). Always name the principal. Say \"trust agent\" for the software and \"delegate\" for a person acting for another. The white paper adds fiduciary and guardian agents; see Principal and Guardian.", "ZKP: an agent that \"may act for a principal within scope\", in the delegation-chain record.", "White paper: the VTA, \"often shortened to just trust agent\": any software that has a DID, performs trust tasks and meets its principal's requirements. Also \"agent wallet\", \"fiduciary trust agent\" and \"privacy guardian agent\".", "RAHP: \"machine agent\" is one of its four persona types (Aether, Phantom), benign or adversarial.", "VTI: the VTA is \"the key, credential and authority root for a principal\"; a \"client\" is \"anything acting under granted authority rather than its own\", an AI-agent runtime included."],
+ ["Witness", "htczwv", "co", "st", "HTX: a threshold ceremony binds by being witnessed.", "Trust Tasks: \"a witness and a registry\".", "Credentials: a profile of the statement credential (VWC) for an edge being formed. The ToIP Main Glossary's witness is a key-event system.", "Now five senses. Add a usage note: \"witness statement (VWC)\" for the credential, \"KERI witness\" for the key-event system, and \"proof witness\" or \"private inputs\" in ZKP text.", "ZKP: the private inputs to a proof (credentials, secrets, paths, openings) kept from the verifier, the standard cryptographic sense.", "White paper: a \"witness statement\" is one kind of statement credential.", "", "VTI: a witness is a host service that enforces key recovery, the key-event sense."],
+ ["Issuer and producer", "htc", "co", "cu", "HTX: the issuer of a credential.", "Trust Tasks: a synonym for producer of any document.", "Credentials: the issuer of a credential.", "Trust Tasks prose could prefer \"producer\".", "", "", "", ""],
+ ["Policy enforcement point", "tc", "co", "cu", "Not used.", "Trust Tasks: the decision sits in its own evaluate gate.", "Credentials: \"the policy engine... that enforces\" (PEP).", "Add a note separating deciding from enforcing.", "", "", "", ""],
+ ["Scope", "hc", "co", "mi", "HTX: generic.", "Not defined.", "Credentials: correlation scope of an identifier, and authority scope of a credential.", "Always qualify.", "", "", "", ""],
+ ["Outcome", "htc", "co", "mi", "HTX: \"a clear done\"; in value work, a benefit realised by people.", "Trust Tasks: outcome evidence, proof an exchange completed.", "Credentials: uses outcome evidence.", "Keep \"outcome evidence\" for the specs and \"realised outcome\" for value work.", "", "", "", ""],
+ ["Binding", "tc", "co", "mi", "Not used.", "Trust Tasks: transport binding.", "Credentials: Trust Task Context Binding.", "Minor; always qualify.", "", "", "", ""],
+ ["Trust task", "htcv", "si", "mi", "HTX: keeps the ToIP definition; a UI action is not automatically a task.", "Trust Tasks: \"a unit of verifiable work between two parties\".", "Credentials: links to ToIP; boundary set by the credential-vs-artifact test.", "Add to the glossary, linking ToIP. Note it is bilateral by design. VTI defines it as an operation a node exposes; Trust Tasks as verifiable work between two parties. Align the wording.", "", "", "", "VTI: \"a canonically defined operation, identified by a versioned identifier, that a node exposes and a peer invokes\"."],
+ ["Trust Ceremony", "htczw", "co", "mi", "HTX: decided 30 November, with threshold and routine as its kinds.", "Trust Tasks: \"the governed procedure by which a requested transition is decided and, if allowed, carried out\".", "Credentials: \"trust tasks carried out through ceremonies governed by a VTC or VTN\".", "The decided definition holds for HTX, Trust Tasks and Credentials. Add usage notes: \"trusted setup ceremony\" is a cryptography term outside it. Check whether a VRC exchange is a Trust Ceremony (a governed decision) or a plain exchange.", "ZKP: a \"setup ceremony\", the multi-party trusted setup some proving systems need.", "White paper: the \"VRC exchange ceremony\"; HTX's charter covers \"standard user ceremonies for primary trust tasks\".", "", ""],
+ ["Outcome evidence", "tc", "al", "mi", "Not used.", "Trust Tasks: the initiating and terminal success documents.", "Credentials: required before treating a credential as proof a ceremony completed.", "Add to the glossary.", "", "", "", ""],
+ ["Credential roles", "hc", "al", "cu", "HTX: issuer, holder and verifier in two-sided moments.", "See issuer and producer.", "Credentials: the W3C roles.", "No change.", "", "", "", ""],
+ ["Governance framework", "htcw", "al", "cu", "HTX: the rules in force.", "Trust Tasks: also says \"trust framework\".", "Credentials: ToIP sense.", "The white paper treats \"trust framework\" as a synonym. Record it as an alias unless Trust Tasks means something different.", "", "White paper: \"a governance framework (also known as a trust framework)\".", "", ""],
+ ["Verifiable identifier", "tcw", "al", "st", "Not used.", "Trust Tasks: any scheme.", "Credentials: DIDs with a declared correlation scope; four identifier types retired.", "Update the glossary.", "", "White paper: DIDs, focused on self-certifying identifiers (SCIDs); \"pairwise private DIDs\".", "", ""],
+ ["Trust community", "hcwv", "co", "st", "HTX: used in onboarding pages.", "Not defined.", "Credentials: a community that is a node; identifier at least \"directed\".", "Update the glossary wording on identifiers. VTI treats the VTC as a node that acts for a community, while the common ground treats it as a party. Agree whether \"VTC\" names the community, the node that acts for it, or both with a qualifier.", "", "White paper: any group or organisation, \"every smart building\" included; \"any trust community... can now serve as its own trust anchor\".", "", "VTI: the VTC is \"a community authority in a VTI deployment: the node that decides who is a member\", \"provisioned on top of an existing VTA\"; it \"is not a key authority\"."],
+ ["Invitation", "hcv", "al", "st", "HTX: the invitation and onboarding moment.", "Not used.", "Credentials: one invitation credential type, with variants set by issuer and subject rules.", "Update the glossary: one type, alias VIC.", "", "", "", "VTI: a \"trigger link\", the QR code or link an inviter shows, which \"carries no task, endpoint, key or authority\"."],
+ ["Relationship", "hc", "si", "mi", "HTX: a lasting bond with terms, standing and history.", "Used, not defined.", "Credentials: one or more edges between two nodes.", "Add the HTX sense. One relationship can hold several edges.", "", "", "", ""],
+ ["Founder and initiator", "hc", "si", "cu", "HTX: founder, founding trust anchor.", "Not used.", "Credentials: initiator.", "HTX could adopt \"initiator\".", "", "", "", ""],
+ ["Joining a community", "hcz", "si", "st", "HTX: onboarding, enrolment and issuance.", "Not used.", "Credentials: a membership edge, the community's grant plus the member's acknowledgement.", "Crosswalk entry; update membership wording in the glossary. HTX's enrolment (a human step) and ZKP's enrolment (a committed leaf) differ; qualify one of them.", "ZKP: \"enrolment\" is a member's secret committed as a leaf in the community's set; admission proofs have \"applicant\", \"voucher\" and \"vetter\" roles.", "", "", ""],
+ ["Consent", "hczv", "co", "st", "HTX: the consent and disclosure decision.", "Not used.", "Credentials: the member-issued membership credential is the member's consent.", "Note the narrower Credentials sense. VTI's consent is multi-party approval of an operation, a fourth meaning beside HTX's decision, the member's VMC and data-protection consent. Qualify it, for example \"approval\".", "ZKP: \"the voucher's consent to this disclosure\" and \"agent authority or consent\" are listed among what a proof does not establish.", "", "", "VTI: \"a requirement that one or more parties other than the caller approve an operation, bound to the digest of the exact payload approved\"; an \"approver\" satisfies it. Used 86 times."],
+ ["Choosing an identity", "hczw", "si", "mi", "HTX: persona selection and correlation control.", "Not used.", "Credentials: correlation scope, pairwise, directed or public.", "Add correlation scope; HTX designs the choice in plain words.", "ZKP: the holder-declared correlation scope is a public input to every proof.", "White paper: persona management, private and public personas, and pairwise DIDs; \"intentional correlation\".", "", ""],
+ ["Vouching", "hczwr", "co", "st", "HTX: peer issuance and vouching.", "Not used.", "Credentials: endorsement and witness, two profiles of the statement credential.", "Adopt the ZKP rule in the glossary: a credential is evidence, and whether it counts as a vouch is the community's rule. Check the white paper's wording and HTX's \"vouched connection\" against it.", "ZKP: \"a relationship credential is evidence of a relationship, and whether it is a vouch is the community's reading under its rules\" (\"vouching is social, not technical\"). Voucher and vetter are roles in its admission records.", "White paper: \"peer-to-peer vouching\", with VRCs as \"an easy and fast way to provide proof\" of it; \"social vouching\" in the working group's charter; vetting statements are statement credentials.", "RAHP: risk RK-HX02, \"Discriminatory vouching practices\".", ""],
+ ["Result of a decision", "htzv", "si", "mi", "HTX: confirmed, denied, unresolved; a clear done.", "Trust Tasks: allow, deny, refer, request more.", "Not used.", "Map: done; refused with what can be said; waiting for someone else; we need something from you. ZKP's four outcomes fit the same map: a valid proof is not a decision, and a decision is not \"done\".", "ZKP (WG-04, proposed): keep proof verification, policy acceptance and action completion distinct; \"verification result, policy acceptance, execution consent and action receipt remain separately identifiable outcomes\".", "", "", "VTI: \"indeterminate\", where evidence is insufficient, is \"distinct from both success and failure, and never silently converted into either\"."],
+ ["Act that cannot be undone", "ht", "si", "mi", "HTX: consequential action confirmation; threshold ceremonies.", "Trust Tasks: consequential trust task.", "Not used.", "Close but not the same: side effects versus standing and terms.", "", "", "", ""],
+ ["What you can keep", "htc", "si", "mi", "HTX: durable records and receipts.", "Trust Tasks: documents and outcome evidence.", "Credentials: credential versus trust task artifact.", "Add \"trust task artifact\". Never show a credential as completed without outcome evidence.", "", "", "", ""],
+ ["What evidence shows", "hczr", "si", "mi", "HTX: a badge establishes no evidence by itself.", "Not used.", "Credentials: a statement credential attests and never establishes.", "Reuse the Credentials wording in HTX patterns. ZKP's \"does not establish\" lists are ready-made text for HTX pattern P06.", "ZKP: every record states what the proof \"does not establish\" (its negative space), names its adversary and horizon, and labels conjecture as conjecture.", "", "RAHP: \"successful execution must not silently become assurance success\"; reproducible observations are kept apart from interpreted findings.", ""],
+ ["Ending and withdrawal", "htc", "si", "st", "HTX: move on or end well; revocation.", "Trust Tasks: cancel, suspend, resume, by the producer only.", "Credentials: delegation and authority withdrawal; membership withdrawal deferred.", "Partly covered. See critical gaps.", "", "", "", ""],
+ ["Ceremony definition", "ht", "si", "mi", "HTX edition 1: \"ceremony pattern\" for design guidance.", "Trust Tasks: published, versioned description of how a ceremony runs.", "Not used.", "HTX drops \"ceremony pattern\"; add ceremony definition to the glossary.", "", "", "", ""],
+ ["Personal trust network", "hcw", "si", "cu", "HTX: retrospection and portfolio.", "Not used.", "Credentials: personal trust network and vault.", "The white paper says \"graph\" where Credentials says \"network\": pick one and alias the other.", "", "White paper: \"personal trust graph\", \"private trust graph\" and \"personal social graph\".", "", ""],
+ ["Trust moment", "h", "on", "mi", "HTX: a trust-relevant situation in a journey; thirteen catalogued.", "Not used.", "Not used.", "Add to the glossary as an HTX-layer term.", "", "", "", ""],
+ ["Trust flow and trust pattern", "h", "on", "mi", "HTX: unit of output, and reusable solutions that group flows.", "Not used.", "Not used.", "Add as HTX-layer terms.", "", "", "", ""],
+ ["Threshold and routine ceremony", "h", "on", "mi", "HTX: the two kinds of trust ceremony.", "Could be declared in a ceremony definition.", "Not used.", "Add to the glossary; propose an optional declaration to Trust Tasks.", "", "", "", ""],
+ ["Design persona", "hr", "on", "mi", "HTX and risk work: an archetype of people.", "Not used.", "Not used.", "Add, distinct from persona.", "", "", "RAHP: see Persona. Its edge-case personas set requirements: \"extreme users define requirements; middle cases do not\".", ""],
+ ["Enactment and stage gates", "t", "on", "mi", "Not used.", "Trust Tasks: one run of a ceremony; trigger, gather, verify, facts, evaluate, verdict, effects.", "Not used.", "Add; the gates are where a person sees \"checking\" or \"waiting\".", "", "", "", ""],
+ ["Relationship admissibility", "c", "on", "mi", "Not used.", "Not used.", "Credentials: both communities' policies must admit an edge before either half is issued.", "Add; a ready-made HTX threshold flow.", "", "", "", ""],
+ ["Member", "htczv", "co", "st", "HTX: a member of a community, in its onboarding pages.", "Trust Tasks: mostly a JSON member, a named field of a document (the proof member, the ceremony member). The word appears in about 108 of its requirement lines.", "Credentials: a member of a VTC or VTN; the member-issued VMC.", "Add a usage note: in prose, say \"field\" or \"property\" for the JSON sense, and keep \"member\" for membership. A test author reading \"member\" in a requirement must know which is meant. VTI's membership needs only the community's credential; Credentials also needs the member's acknowledgement, as consent.", "ZKP: both senses: membership leaves and set membership, and a commitment kept \"not as a member of any credential\", meaning a field.", "", "", "VTI: \"a subject admitted to a VTC, and whose membership is evidenced by a credential the community issues. Admission is a decision made under community authority, not the completion of a join exchange.\""],
+ ["Principal", "czwv", "co", "mi", "Not used.", "Not used.", "Credentials: the delegator in a VDC; a guardian \"may control a ward's identifier\".", "Use the ToIP meaning: the party an agent acts for. Keep \"controller\" (who holds the keys) apart from \"principal\" (who the agent acts for and who is responsible), because a guardian, attorney or custodial service can control an identifier for someone else. VTI lets a software agent be a principal. In the ToIP model a principal is a party and a software agent is an actor.", "ZKP: the party a delegation chain is rooted at, kept hidden from the verifier.", "White paper: \"the ultimate controller of a DTG node... the party bearing responsibility for the actions of the VTA\"; for a persona, \"the party (individual or organization) who controls this DID\".", "", "VTI: \"the person, organisation or software agent that a VTA exists to represent\"."],
+ ["Guardian", "czwv", "co", "mi", "Not used.", "Not used.", "Credentials: a person with legal authority over another; \"a guardian may control a ward's identifier\".", "The ToIP Main Glossary already defines guardian (from eSSIF-Lab): \"a party that has been assigned rights and duties in a guardianship arrangement\" to care for a dependent, which can be any entity. Use it as the base: it covers a legal guardian of a person and a guardian of a natural thing (Te Pou Tupua speaks for the Whanganui River). Say \"privacy guardian agent\" for the software, and give the ZKP circuit its own name. Risk and harms work should look at the legal senses first.", "ZKP: \"guardian_threshold\", a measured lab circuit for distinct guardians; not defined in the text.", "White paper: \"privacy guardian agents\", a kind of fiduciary trust agent; VTAs as \"digital guardians\"; VTAs \"as guardians of AI agents\".", "", "VTI: no guardian. A \"recovery custodian\" holds a recovery key, and a \"threshold custodian\" is t of n custodians, close to ZKP's guardian threshold."],
+ ["Maintainer", "zw", "co", "mi", "Not used.", "Not used.", "Not a defined term. ZKP calls the Credentials editor \"the credential maintainer\".", "Ask the ZKP task force to qualify its role, for example \"evidence maintainer\". Open source maintainers are central to the Linux Foundation case and to risk and harms work.", "ZKP: a defined role, \"the human who publishes: updates the register row, pushes, and records the publication decision\".", "White paper: Linux kernel maintainers, the people the kernel's web of trust verifies.", "", ""],
+ ["Registry", "tczwrv", "co", "mi", "Not used.", "Trust Tasks: an onboarding that \"needs both a witness and a registry\".", "Credentials: the trust registry, which publishes anchors, members and policies.", "Always qualify: trust registry, verification registry, construction registry, registry operator.", "ZKP: a \"verification registry\" of independent reproductions; a construction registry \"not selected\"; the \"registry operator\" as an adversary.", "White paper: trust registries and TRQP; registries \"delegate\" to or \"recognise\" each other; \"a decentralized trust network of trust registries\".", "RAHP: the risk register; and, decided 27 November, the Trust Registry becomes a role of its own in assessments.", "VTI: the trust registry is \"the authority lookup for issuers and communities\"; \"presence in a trust registry is not evidence of current authority\". Capabilities form \"an extensible registry\"."],
+ ["Trust anchor", "hcwr", "co", "st", "HTX: founder, founding trust anchor.", "Not used.", "Credentials: VTC trust anchor, with initiator and community trust anchor as subtypes; a verifier's anchor set.", "Two referents: the people who anchor a community (Credentials) and the community as a root of trust (white paper). Both are needed; name them differently.", "", "White paper: a root of trust; \"any trust community of any size... can now serve as its own trust anchor\".", "RAHP: anchors as targets of governance risks (RK-G03 anchor homogeneity, RK-EX01 state coercion of anchors).", ""],
+ ["Proof of personhood", "czw", "si", "st", "Not used.", "Not used.", "Credentials and DTG Glossary: the personhood credential (PHC).", "Add proof of agenthood and liveness to the glossary, and say that personhood is one use case, not the scope (ZKP WG-10).", "ZKP: personhood and liveness are \"one use-case family\"; a scoped nullifier detects reuse.", "White paper: proof of personhood; a VMC limited to one per unique person in a community; \"proof of agenthood\" for AI agents; \"proof of relationships\".", "", ""],
+ ["Pseudonym and nullifier", "czw", "si", "mi", "Not used.", "Not used.", "Credentials: a pairwise identifier.", "Three mechanisms under one idea: pairwise identifier, nullifier and public pseudonym. Add \"nullifier\", linked from correlation scope.", "ZKP: a nullifier is \"a deterministic, context-scoped pseudonym\", so reuse within one context is detectable and nothing links across contexts.", "White paper: pairwise DIDs as \"one-time pseudonyms\"; \"even a public persona may still be a pseudonym\"; one-member-one-vote polling.", "", ""],
+ ["Common control and holder binding", "cz", "on", "mi", "Not used.", "Not used.", "Credentials: asked ZKP where the identifier commitment should live (ZKP WG-14).", "Add. It matters for HTX and risk work: proving common control shows one secret, not one person (\"two agents or two people sharing a secret satisfy the clause\").", "ZKP: common control proves two identifiers share one holder secret; holder binding proves the presenter is the party the credential binds to.", "", "", ""],
+ ["Disclosure set", "hz", "si", "mi", "HTX: the consent and disclosure decision (T6).", "Not used.", "Not used.", "Strong fit: the disclosure set is exactly what HTX's disclosure decision must show a person before they present a proof.", "ZKP: \"exactly the public signals of a proof plus anything the holder deliberately shows in the same presentation\".", "", "", ""],
+ ["Adversary and horizon", "zr", "si", "mi", "Not used.", "Not used.", "Not used.", "Add as ZKP terms. Risk and harms work can reuse the rule that a privacy claim names who it holds against, and for how long. RAHP's bad actor and ZKP's adversary are the same idea at two levels: an adversary in a ZKP record could cite a RAHP bad-actor persona.", "ZKP: every privacy claim names its adversary (the verifier, colluding verifiers, issuer and verifier together, or the registry operator) and its horizon, \"the earliest of the clocks that bound a privacy claim\".", "", "RAHP: \"bad actor\" personas, whose capability \"must be calibrated to what is realistic, not maximal\".", ""],
+ ["Construction record, gadget and record state", "z", "on", "mi", "Not used.", "Not used.", "Not used.", "Keep in the ZKP specification and link from the glossary. Its record states could help other task forces show how mature a claim is.", "ZKP: 27 defined terms: construction record (primitive or composed), gadget and eleven gadget kinds, public inputs, set root, transcript digest, record state (requested to published), and the roles requester, constructor, runner, registry verifier and maintainer.", "", "", ""],
+ ["Private introduction", "hw", "on", "mi", "HTX: the invitation and onboarding moment (T1) is the nearest.", "Not used.", "Not used.", "A candidate trust task and HTX flow. Add to the glossary if the Trust Tasks task force takes it up.", "", "White paper: an \"introduction trust task\". The introducer's VTA invites two contacts, and only if both accept do they form a private channel.", "", ""],
+ ["Private channel", "cw", "si", "mi", "Not used.", "Not used.", "Credentials: relationship invitation, the exchange of identifiers.", "Add, linked to the pairwise correlation scope.", "", "White paper: the secure channel two VTAs form by exchanging pairwise private DIDs.", "", ""],
+ ["Verifiable data structure, data room and r-card", "cw", "si", "st", "Not used.", "Not used.", "DTG Glossary and Credentials: VDS and r-card.", "Add \"verifiable data room\" and \"agent card\"; the VDS task force owns them.", "", "White paper: VDSs for business cards, agent cards and more; \"verifiable data rooms\" (VDRs), accessed with VACs and VDCs; r-cards that update automatically.", "", ""],
+ ["Fiduciary trust agent and trust tether", "w", "on", "mi", "Not used.", "Not used.", "Not used.", "Not yet DTG specification terms. If they enter a specification, define them against principal and agent, and link to risk and harms work on who an agent really works for.", "", "White paper: a personal VTA hosted by a fiduciary service provider; a \"trust tether\" binds a VTA to any AI agent claiming to act for the person. Also portable memory, the Human Context Protocol and embedded fiduciary governance.", "", ""],
+ ["Verifiable trust infrastructure (VTI)", "zwv", "si", "mi", "Not used.", "Not used.", "Not used.", "Add to the glossary. The ZKP specification already cites VTI requirement identifiers.", "ZKP: cites \"[DTG-VTI] VTI-KEY-103..105\".", "White paper: SSI plus the DTG trust model (VTAs, VTCs and VTNs) gives \"verifiable trust infrastructure\".", "", "VTI: \"the infrastructure layer at which DTG components are composed into an operating trust system\"."],
+ ["Conformance and assurance", "tczrv", "co", "mi", "Not used.", "Trust Tasks: requirements on producers, consumers and Trust Task specifications; a specification \"MUST NOT make conformance depend on\" a ceremony.", "Credentials: a Conformance section, which ZKP profiles without extending.", "Define both: conformance means an implementation meets a specification's requirements; assurance is evidence that the system protects people as intended. A passing conformance test is not assurance. This is where the working group's testing plans meet. VTI adds two more senses of assurance. Its composition-owned requirements are where the doors between specifications are written down.", "ZKP: conformance fixtures (accepts, rejects, unlinkable, current) and evidence states up to \"published\"; \"the state ladder alone does not establish\" adoption or security review.", "", "RAHP: an assurance test is binary evidence that a guardrail has been met, \"the audit criterion for conformance claims\".", "VTI: \"assurance level\" is the strength of authentication behind a session, and \"key assurance level\" the protections on a service DID's keys. A \"composition-owned requirement\" is one \"no single component specification can establish\", and \"a component's conformance to its own specification does not satisfy one\"."],
+ ["Control and controller", "tcrw", "co", "mi", "Not used.", "Trust Tasks: the controller document of a signing key; the controller of an extension namespace.", "Credentials: the controller of an identifier, who declares its correlation scope; \"a guardian may control a ward's identifier\".", "Same root, unrelated meanings. In shared text say \"risk control\" for RAHP's sense, and keep \"controller\" for keys and identifiers.", "", "White paper: the principal as \"the ultimate controller of a DTG node\".", "RAHP: a control is \"a continuous risk-reducing measure\"; control type (technical, governance, procedural, UX, legal) and control plane (where treatment belongs).", ""],
+ ["Gate, phase and guardrail", "tr", "co", "mi", "Not used.", "Trust Tasks: seven stage gates in an enactment (trigger to effects).", "Not used.", "Qualify: \"stage gate\" for Trust Tasks, \"phase gate\" for RAHP. A guardrail in RAHP is not an AI guardrail.", "", "", "RAHP: a guardrail is \"a binary phase-gate pre-condition\" before a VTC moves to its next bootstrapping phase; \"failure is a hard stop\". Its lifecycle stages also have phases.", ""],
+ ["Acceptance", "czr", "co", "mi", "Not used.", "Not used.", "Credentials: a delegate countersigns a VDC; a member acknowledges a VMC.", "Qualify: risk acceptance, policy acceptance, acceptance of a credential.", "ZKP: \"policy acceptance\" kept apart from proof verification (WG-04); every delegation hop \"accepted by its delegate\".", "", "RAHP: risk acceptance is a recorded decision by a competent authority to accept residual risk; never for a Critical risk; \"pending\" is not an acceptance.", ""],
+ ["Risk, harm and severity", "hrw", "si", "mi", "HTX: a harm question on every flow.", "Not used.", "Not used.", "Add RAHP's risk terms as RAHP-layer entries. Settle the two meanings of \"Critical\" inside RAHP before they reach the glossary.", "", "White paper: the Risk Assessment & Harms Prevention task force evaluates \"DTG architecture and each DTG specification as a sociotechnical system\".", "RAHP: severity, likelihood and a 1 to 9 score. Critical severity is absolute, not \"very high\", and may never be risk-accepted. Residual risk will use the ToIP template's five levels, where \"Critical\" means something else (decided 27 November).", ""],
+ ["Finding, observation and recommendation", "zr", "si", "mi", "Not used.", "Not used.", "Not used.", "Add RAHP's review vocabulary. Note that a RAHP recommendation is not RFC 2119 \"RECOMMENDED\".", "ZKP: findings in its formal verification reviews; \"RECOMMENDED\" used only at the top of its evidence ladder.", "", "RAHP: an observation is reproducible evidence; a finding interprets it, with a control plane and a status; a recommendation is \"an action proposal, not authority\".", ""],
+ ["Retired identifier types in RAHP data", "cwrv", "si", "re", "Not used.", "Not used.", "Credentials: M-DID, P-DID, R-DID and C-DID are retired, replaced by correlation scope; endorsement and witness are profiles of the statement credential.", "Re-express the affected RAHP records in correlation-scope terms and check each risk still holds; some may change or close (RK-SC04). A RAHP task, not a glossary one.", "", "White paper: mentions them only in its revision history.", "RAHP: the retired identifier types appear on 55 lines of its data (risks 19, controls 12, scenarios 9, personas 7), including risk titles RK-ID05 \"M-DID Linkability Across VTCs\" and RK-SC04; endorsement and witness credentials appear as separate types on 27 lines.", "VTI: VTI-KEY-005 says a node \"SHOULD use a distinct identifier for each relationship\", and a client \"should rotate off\" its bootstrap identity. Both bear on RK-ID05 and RK-SC04."],
+ ["DID class and correlation scope", "cwrv", "co", "mi", "Not used.", "Not used.", "Credentials: \"a VID is not typed by the role the identified party plays\"; its controller declares a correlation scope (pairwise, directed, public). R-DID and P-DID are retired.", "Two axes under clashing names. VTI's classes decide key-management requirements; Credentials' scope decides how widely an identifier may be correlated. Both may be needed, but VTI should not reuse the retired names, and the two should be mapped.", "", "White paper: pairwise private DIDs, private and public personas.", "RAHP: its data still uses the retired types (see that entry); issue #83.", "VTI: three \"DID classes\" by use: \"relationship DID\" (one relationship, community or trust context), \"persona DID\" (a person's own identity) and \"service DID\" (a node or service). It never uses correlation scope."],
+ ["Where authority is held", "cv", "co", "mi", "Not used.", "Not used.", "Credentials: a VAC confers authority as a credential: what its subject \"may do… at a named scope\".", "Two homes for authority: a credential (VAC) and an access control entry. Say how they relate, for example whether an entry may be granted from a VAC.", "", "", "", "VTI: authority is held in an access control entry and \"is derived from an entry and from nothing else\"; act scope and approve scope are separate."],
+ ["Recognition and listing", "cwv", "co", "mi", "Not used.", "Not used.", "Credentials: a VTN's members are VTCs and VTNs.", "Two meanings of recognition (a member of another community; a peer registry) and a new relation (listing). Qualify, and say how a VTN listing differs from VTN membership.", "", "White paper: trust registries \"recognise\" each other's independent authority, as opposed to delegation.", "", "VTI: recognition is \"the acceptance by one VTC of a member of another\", not transitive. A VTN \"listing\" may be made without the listed party's agreement."],
+ ["Role and key role", "hcrv", "co", "st", "HTX: ceremony roles such as applicant and administrator.", "Not used.", "Credentials: credential roles; \"roles are conferred by credentials\".", "At least four senses: governance role, credential role, access-control role and key role. The ToIP role (\"a defined set of characteristics an entity has in some context\") covers the first three; qualify each.", "", "", "RAHP: issue #73 separates role, a governance-framework function, from actor.", "VTI: a role is \"a coarse position named by an access control entry\", a ceiling on capabilities; a key role is \"a named position a key occupies in an identity\"."],
+ ["Subject", "cv", "co", "mi", "Not used.", "Not used.", "Credentials and W3C: the entity a credential's claims are about.", "Qualify: credential subject, access-control subject.", "", "", "", "VTI: \"the party an access control entry names — the identifier whose authority the entry states\"."],
+ ["Context", "zv", "co", "mi", "Not used.", "Not used.", "Not used.", "Qualify: trust context (a VTI partition), proof context (ZKP).", "ZKP: a context descriptor in every proof; a nullifier is scoped to one context.", "", "", "VTI: a trust context is \"the isolation boundary — a partition — within which a VTA holds keys, credentials, stored data, agent memory and delegations\"."]
+];
+const order={co:0,si:1,al:2,on:3};
+T.sort((a,b)=>order[a[2]]-order[b[2]]);
+let filt='all';
+const fb=[['all','All'],['co',AL.co],['si',AL.si],['al',AL.al],['on',AL.on],['gl','Glossary work needed']];
+$('#filters').innerHTML=fb.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]==='all'}">${esc(f[1])}</button>`).join(' ');
+const SRC=[['h','Human experience','b-h','--hb',4],['t','Trust Tasks','b-e','--eb',5],['c','Credentials','b-d','--db',6],['z','ZKP specification','b-z','--zb',8],['w','White paper','b-w','--wb',9],['r','RAHP','b-r','--rb',10],['v','VTI specification','b-v','--vb',11]];
+const dots=s=>SRC.map(x=>`<span class="dot ${x[2]}${s.includes(x[0])?'':' off'}" title="${x[1]}">${x[0].toUpperCase()}</span>`).join('');
+function renderTerms(){
+ const q=$('#q').value.trim().toLowerCase();
+ const rows=T.filter(r=>(filt==='all'||r[2]===filt||(filt==='gl'&&r[3]!=='cu'))&&(!q||r.join(' ').toLowerCase().includes(q)));
+ $('#terms').innerHTML=rows.map(r=>`<details class="term"><summary><span class="tn">${esc(r[0])}</span><span class="dots">${dots(r[1])}</span><span><span class="pill p-${r[2]}">${esc(AL[r[2]])}</span></span><span><span class="pill p-${r[3]}">${esc(GL[r[3]])}</span></span></summary><div class="det">${SRC.filter(x=>r[x[4]]).map(x=>`<div style="border-color:var(${x[3]})"><i>${x[1]}</i>${esc(strip(r[x[4]]))}</div>`).join('')}<div class="act"><i>Action</i>${esc(r[7])}</div></div></details>`).join('')||'<p class="note">No terms match.</p>';
+ $('#count').textContent=`Showing ${rows.length} of ${T.length} terms.`;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTerms();});
+$('#q').addEventListener('input',renderTerms);
+renderTerms();
+
+const GT=[
+ ['Entity','p-re','Order reversed','"Someone or something that is known to exist" (from eSSIF-Lab).','Credentials: "a party that can participate in trust relationships in a DTG", which makes entity narrower than party. DTG Glossary: a node "represents an entity".','Keep the ToIP meaning. Propose to the Credentials task force: "an entity that can participate in trust relationships in a DTG, represented by a DTG node".'],
+ ['Party','p-co','Three meanings','An entity that sets its objectives, keeps its knowledge and uses it to pursue them autonomously; "natural persons and organizations are the typical examples". An organisation is "a group of parties who agree to be organized" for common objectives; legal personhood is not required. eSSIF-Lab: parties do not act.','Trust Tasks: an entity in a trust task, identified by a verifiable identifier. HTX: anyone taking part, including people with no identifier or acting through others.','Use the ToIP meaning. Say "protocol party" for the Trust Tasks sense. Representation then becomes a question about actors acting for parties. A VTC is an organisation in this sense and may be socially mandated; legal standing is an attribute it may assert, and who may assert it depends on their relationship with the VTC (open for discussion).'],
+ ['Thing','p-mi','Missing','An entity "that is neither a natural person nor an organization and thus cannot be a party": man-made (active, like cars or drones, which are non-human actors; or passive) or natural. But the natural thing entry says natural things "recognized to have legal rights" can be parties, though never actors.','Devices are a node type. Natural things appear only as subjects, except in RAHP scenario SC-21, which treats an ecological entity as a first-class party.','Add, linking the ToIP entries. Active man-made things are actors; natural things can be parties where recognised, legally or socially, and act through agents. Ask the ToIP Concepts and Terminology WG to reconcile its two entries.'],
+ ['Actor','p-mi','Missing','An entity that can act: people and machines, not organisations.','Not used. Trust agents, AI agents and devices appear as node types instead.','Add, linking the ToIP entry. Trust agents, AI agents, devices and people acting are actors.'],
+ ['Action','p-mi','Missing','A single operation by one actor on behalf of a party, in a specific context.','Trust Tasks: an enactment step. HTX: a flow step.','Test the reading that each enactment step is an action by one actor for one party.'],
+ ['Agent and principal','p-co','Different meanings','An agent is an actor executing an action on behalf of a party, its principal.','Credentials and DTG Glossary: the trust agent, "a digital agent that represents a DTG node". Node-type proposal: an "agent" type. HTX: a delegate. White paper: the principal is "the ultimate controller of a DTG node", which merges principal with controller.','Always name the principal. "Trust agent" for software, "delegate" for a person acting for another.'],
+ ['Role','p-st','Mixed with types','A defined set of characteristics an entity has in some context.','Ceremony roles (applicant, community, administrator) and credential roles (issuer, holder, verifier).','Keep roles apart from node types: Linus being an administrator does not change what kind of entity he is.'],
+ ['DTG node and node type','p-co','Mixes parties, actors and things','Telecoms sense only.','DTG Glossary: represents an entity; persons, devices, AI agents and communities. Discussion #36 proposes a node-type property; replies suggest sovereign, delegated and custodial, or substrate and role. White paper: six types (person, device, service, agent, VTC, VTN), four "atomic" and two that aggregate.','Define a node by reference to entity. The node type says whether the entity is a party, an actor acting for a named principal, or a thing.'],
+ ['Governing body','p-co','A role, not a party','The party or set of parties authoritative for governing a trust community; "governing authority" is a synonym.','Absent from node types and ceremony roles. Trust Tasks leaves human approval to governance.','Add, linking the ToIP entry, as a role held by a party or set of parties, as the archived yoma glossary did (a role "fulfilled by the yoma member(s) that author(s), maintain(s) and publish(es)" the rules). Decide which ceremonies it appears in: referred decisions, appeals, rule changes.']
+];
+$('#gterms').innerHTML=GT.map(r=>`<details class="term gt"><summary><span class="tn">${esc(r[0])}</span><span><span class="pill ${r[1]}">${esc(r[2])}</span></span></summary><div class="det"><div><i>ToIP Main Glossary</i>${esc(r[3])}</div><div><i>In DTG work today</i>${esc(r[4])}</div><div><i>Proposal</i>${esc(r[5])}</div></div></details>`).join('');
+
+const B=[
+ ['Retire','p-re','Retired by the Credentials specification',[['Community identifier (C-DID)','Replaced by correlation scope'],['Membership identifier (M-DID)','Replaced by correlation scope'],['Persona identifier (P-DID)','A persona is now a "directed" identifier'],['Relationship identifier (R-DID)','Closest: a "pairwise" identifier'],['Annotation credential family','"There is no annotation category"']]],
+ ['Add from Credentials','p-mi','Defined in the specification, missing from the glossary',[['Correlation scope','Pairwise, directed or public'],['Entity','Reword first: the specification calls it "a party that can…", the reverse of the ToIP order'],['Verifiable credential',''],['Delegation credential (VDC)','Acting in another\'s name'],['Authority credential (VAC)','Acting as yourself within a scope'],['Statement credential (VSC)','Attests, never establishes']]],
+ ['Update','p-st','Glossary wording no longer matches',[['Credential, edge credential','Seven types; three edge credentials'],['Invitation credential','One type, alias VIC'],['Node','Adds networks and services; list not closed'],['Verifiable identifier, persona','Correlation scope replaces identifier types'],['Persona, endorsement, witness credentials','Endorsement and witness become statement profiles'],['Membership, relationship credentials','Pairs, consent, edge verifiability'],['Trust community, network, members','Reverse credential completes membership'],['Community trust anchor, personhood credential','Not automatically a member'],['Initiator, ID verification, invitations','Identifier wording'],['Personal network manager','Also called a "VTA client"; fix a typo'],['Trust agent network and related','"VTA team" becomes "VTA network"'],['Credentials Specification','Now a working draft']]],
+ ['Add from Trust Tasks and HTX','p-on','Shared terms with their source',[['Trust task, Trust Ceremony','With threshold and routine kinds'],['Ceremony definition, enactment','Trust Tasks'],['Verdict, consequential task, outcome evidence','Trust Tasks'],['Trust task artifact, context binding','Credentials body'],['Grant and invocation, edge verifiability, admissibility','Credentials body'],['Trust moment, trust flow, trust pattern','HTX'],['Relationship, design persona','HTX and risk work'],['Human Trust Experience','The task force'],['Usage notes for 12 colliding words','Flow, step, party, persona and more']]],
+ ['Add from ZKP and the white paper','p-on','New in v0.5',[['Principal','ToIP sense; controller kept apart'],['Proof of agenthood, liveness','Personhood is one use case'],['Nullifier, common control, holder binding','ZKP'],['Disclosure set, does not establish','ZKP, linked from HTX patterns'],['Verifiable trust infrastructure (VTI)','White paper, ZKP'],['Verifiable data room, agent card','White paper; VDS task force'],['Private channel, private introduction','White paper'],['Usage notes for 9 more words','Witness, ceremony, guardian, maintainer, registry, trust anchor, vouch, member, authority']]],
+ ['Add from RAHP','p-on','RAHP\'s own vocabulary',[['Conformance and assurance','Defined apart: a pass is not assurance'],['Risk, harm, severity, risk score','Critical is absolute'],['Control, guardrail, assurance test','RAHP\'s three distinctions'],['Risk acceptance, competent authority','Authority still undecided'],['Observation, finding, recommendation','Review vocabulary'],['Analytical persona','Four persona types'],['Usage notes for 4 more words','Control, gate, acceptance, actor']]],
+ ['Add from VTI','p-on','The umbrella specification',[['DID class, mapped to correlation scope','Rename so it does not reuse retired names'],['Access control entry, act and approve scope','Where authority is held'],['Recognition, listing','Qualify against registry recognition'],['Trust context','Qualify against proof context'],['Composition-owned requirement','Where the doors are written'],['Indeterminate','A third outcome'],['Usage notes for 4 more words','Consent, subject, role, context']]]
+];
+$('#board').innerHTML=B.map(c=>`<div class="col"><h3>${esc(c[0])}<span>${c[0]==='Update'?27:c[0]==='Add from Trust Tasks and HTX'?20:c[3].length}</span></h3><span class="note">${esc(c[2])}</span><ul>${c[3].map(i=>`<li class="${c[1]}">${esc(i[0])}${i[1]?`<small>${esc(i[1])}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+
+const G=[
+ ['Ending and leaving','htc','Membership withdrawal, revocation and re-issuance are deferred; nothing for death, incapacity, an organisation closing or leaving with your records.','Core trust task protocols specification','Planned, owner unclear',0],
+ ['Repair and redress','ht','No trust task or credential for disputes, complaints, correction or remedy. "Refer" hands a decision to a person and stops there.','A ceremony definition, with HTX flows','No owner',0],
+ ['The person behind the identifier','htc','Guardianship, succession, estate administration and custodianship are explicitly outside the delegation credential. No oversight of helpers; coercion by a genuine counterpart not covered. ZKP: proving common control shows one secret, not one person. The white paper\'s principal is "the ultimate controller", which hides the difference.','Credentials governance note; risk and harms; a possible new credential or ceremony','No owner',0],
+ ['When a person must be involved','ht','A task specification must not declare that it needs consent or human approval; that is left to governance, which nobody is writing.','A governance template for communities','No owner',0],
+ ['The community as a party','htc','The community is a party that cannot act, yet ceremony diagrams merge it with the trust agent and administrator who act for it, and its governing body appears nowhere. If no legal person stands behind a VTC, the authority its agents act under comes from members acting through their governing rules: a governance-framework question, with liability and redress open. The same holds for a natural thing recognised as a party, where a guardian body, community or kin speaks for it. Consultation before committing has no protocol or pattern.','A ceremony definition with a consultation hold; an HTX pattern','No owner',0],
+ ['Mapping trust flows to ceremonies','ht','HTX proposed it on 24 November; no agreed rule or owner.','A joint HTX and Trust Tasks note','No owner',0],
+ ['Human-facing guidance','hc','Accessibility and internationalisation guidance promised before the Credentials specification leaves working draft.','HTX offers it from its patterns','Promised, not started',0],
+ ['Relationship terms, standing and history','hc','HTX\'s relationship has them; the specifications spread them across several credentials and the governance framework.','A decision in the entity model','Open question',1],
+ ['A "partly verified" state','hc','The community-anchored proof shows the community attested membership, not that the counterparty acknowledged it.','An honest display state; trust task and proof work','Open question',1],
+ ['Design personas and value','h','Used by HTX, risk and harms and value work; absent from both specifications.','Shared context component; value method','In progress elsewhere',1]
+];
+$('#gaps').innerHTML=G.map(g=>`<div class="gap${g[5]?' oth':''}"><h3>${esc(g[0])}</h3><div class="dots">${dots(g[1])}</div><p>${esc(g[2])}</p><p class="land">Lands in: ${esc(g[3])}</p><span class="pill ${g[5]?'p-co':'p-mi'}">${esc(g[4])}</span></div>`).join('');
+
+const D=[
+ ['Content of ceremony definitions','Trust Tasks reserves the namespace and requires a digest, but the content is out of scope for this version.',['Repair and redress','Community consultation holds','Witnessing in threshold ceremonies','An optional threshold or routine declaration','What a person sees at each stage gate']],
+ ['Core trust task protocols specification','Credentials defers to it; neither specification says who owns it.',['How membership pairs are exchanged','Membership withdrawal, revocation and re-issuance','The trust task in which a delegation is used','Ending: death, incapacity, organisation closing','Leaving with your records']]
+];
+$('#docs').innerHTML=D.map(d=>`<div class="doc"><h3>${esc(d[0])}</h3><span>${esc(d[1])}</span><ul>${d[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const Q=['Who updates the DTG Glossary, and does the Credentials terms folder become its source, or the other way round?','Which task force owns the core trust task protocols specification, and when does drafting start?','How is a party with no identifier, or one acting through a guardian or attorney, represented? Does representation need its own credential or ceremony?','What is the rule for mapping trust flows to ceremonies, and who owns it?','Who writes the governance template that tells communities when to ask a person?','In HTX onboarding flows, is a "vouched connection" a relationship credential, an endorsement, or both?','Is the design persona part of this model, or of the shared context component that feeds it?','Do the groups adopt the ToIP Main Glossary\'s entity, party, actor, action, agent, principal and role as common ground, and who proposes the change to the Credentials definition of entity?','The governing body is a role: in which ceremonies does it appear (referred decisions, appeals, rule changes)?','For a VTC, or a natural thing recognised as a party, which relationships qualify someone to assert its legal standing, and how does a verifier check the claim? What changes for liability and redress with and without it?','Where does delegation live: in the Credentials VDC, or in VTI access control entries, which VTI says hold it "by no other means"? And how does a VAC relate to an access control entry?','Does "VTC" name the community (a party), the node that acts for it, or both?','Will VTI rename its DID classes so they do not reuse the retired relationship and persona DID names, and map them to correlation scope?','Will VTI add the Credentials, Trust Tasks and ZKP glossaries as external specifications, as its terminology section anticipates?','Will the ToIP Concepts and Terminology WG reconcile its thing entry (a thing \'cannot be a party\') with its natural thing entry (recognised natural things \'can be parties\')? A natural thing also strains eSSIF-Lab\'s party, which sets its own objectives and maintains its own knowledge.','Will the working group adopt one home per term and create a dtgwg-glossary repository? Who are its editors?','Does the Credentials task force agree to own only its own terms, with the glossary copying them in?','Will the white paper\'s next version use the glossary wording for the VDC, the VMC, persona and principal?','Will the ZKP task force qualify maintainer and witness, which mean something different elsewhere?','Is a public persona a persona, given that Credentials says a persona is ordinarily directed?','Who is the comment steward for Google Doc review rounds, and can ToIP provide a Google service account to automate the snapshots?'];
+$('#qs').innerHTML=Q.map(q=>`<li>${esc(q)}</li>`).join('');
+}
+</script>
+</body>
+</html>
