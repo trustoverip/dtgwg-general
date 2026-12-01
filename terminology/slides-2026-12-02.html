@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTG terminology alignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a working group session: calm, exact, leaves room to disagree
+   IDEA a standards stack seen side on: layers that should meet at named doors, with one shared glossary as the spine
+   PICTURE the four layer bands with the glossary column beside them; the method as a four-stage line; group cards with question and recommendation
+   COLOUR Trust Over IP logo palette: white ground, logo navy and midnight ink, celestial and frosted mint for structure, vermilion only for collisions and first priority
+   TYPE Outfit (nearest open face to the ToIP wordmark's Canaro) for titles, Inter for text
+   LAYOUT 1280x720 slides scaled to fit, sideways snap scroller; below 700px the slides become one readable column */
+:root{color-scheme:light;
+--bg:#fff;--ink:#1D1F20;--ink2:#5B5D60;--navy:#274596;--deep:#000087;--mid:#0072BE;--cel:#0B8BD7;--mint:#A3E8E8;--frost:#EEFCFC;--line:#E4E6E9;--grey:#BCBDBF;
+--verm:#C42A10;--vermbg:#FDEBE6;--orng:#9A4700;--orngbg:#FFF1E2;--orngb:#E77710;
+--disp:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#DDE3EE;color:var(--ink);font:400 15px/1.5 var(--body);overflow:hidden}
+a{color:var(--mid)}
+.deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;height:100dvh;position:relative;scroll-snap-align:start;overflow:hidden}
+.cv{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--bg);padding:38px 60px 58px;display:flex;flex-direction:column;box-shadow:0 2px 18px rgba(20,40,90,.12)}
+.kick{font:500 13px var(--body);color:var(--mid);margin:0 0 6px}
+h1,h2,h3{font-family:var(--disp);color:var(--navy);margin:0;text-wrap:balance}
+h1{font-weight:300;font-size:50px;line-height:1.06;letter-spacing:-.01em;color:var(--deep)}
+h2{font-weight:300;font-size:33px;line-height:1.12;letter-spacing:-.005em;color:var(--deep);margin-bottom:18px;max-width:1120px}
+h3{font-weight:500;font-size:18px;line-height:1.25}
+p{margin:0}
+.foot{position:absolute;left:60px;right:60px;bottom:0;height:46px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.foot svg{height:24px;width:24px;flex:none}
+.foot .r{margin-left:auto}
+.fill{flex:1;display:grid;gap:22px;min-height:0}
+.note{font-size:13px;color:var(--ink2)}
+.disc{margin-top:auto;padding-top:10px;font-size:14px;color:var(--navy)}
+.disc b{font-weight:600}
+/* cover */
+.cover{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px}
+.cover .logo{width:330px;margin:4px 0 26px}
+.cover .logo svg{width:100%;height:auto;display:block}
+.lede{font-size:17px;line-height:1.55;max-width:62ch;margin:16px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fig{border-top:3px solid var(--cel);padding-top:8px}
+.fig b{display:block;font:300 40px/1 var(--disp);color:var(--deep)}
+.fig.hot{border-color:var(--verm)}
+.fig.hot b{color:var(--verm)}
+.fig span{font-size:13px;color:var(--ink2);line-height:1.35;display:block;margin-top:5px}
+.ask{background:var(--frost);border:1px solid var(--mint);border-radius:10px;padding:22px 24px;align-self:start;margin-top:4px}
+.ask h3{font-size:22px;font-weight:400;color:var(--deep);margin-bottom:10px}
+.ask p{font-size:16px}
+.ask ol{margin:16px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink)}
+.ask ol li{margin:0 0 4px}
+.meta{margin-top:18px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+/* problem */
+.prob{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.across{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink2);margin-bottom:10px}
+.across span.x{border:1px dashed var(--navy);color:var(--navy);border-radius:999px;padding:3px 11px;font-size:13px;background:#fff}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 0}
+.band{border:1.5px solid;border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.band h3{font-size:16px;color:var(--ink)}
+.band small{display:block;font-size:13px;color:var(--ink2)}
+.band p{font-size:13.5px}
+.l1{background:#EEFCFC;border-color:#89CFCF}.l2{background:#E8F4FC;border-color:#2EA4F0}.l3{background:#E7ECF9;border-color:#1445CA}.l4{background:#ECECF7;border-color:#000087}
+.gl{border-left:1.5px dashed var(--navy);border-right:1.5px dashed var(--navy);background:#F4F6FB;margin-left:12px;padding:8px 12px;font-size:13px;display:flex;flex-direction:column;justify-content:center}
+.gl b{font-weight:600;color:var(--ink)}
+.gl.top{border-top:1.5px dashed var(--navy);border-radius:8px 8px 0 0}
+.gl.bot{border-bottom:1.5px dashed var(--navy);border-radius:0 0 8px 8px}
+.gl.out b{color:var(--orng)}
+.ghd{grid-column:2;margin-left:12px;font:500 14px var(--disp);color:var(--navy);padding:0 0 2px 12px}
+.side{display:flex;flex-direction:column;gap:10px}
+.word{border:1.5px solid var(--verm);border-radius:10px;padding:14px 16px}
+.word h3{color:var(--verm);font-size:17px;margin-bottom:8px}
+.word ul{margin:0;padding:0;list-style:none;font-size:13.5px}
+.word li{padding:5px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px}
+.word li:first-child{border-top:0}
+.word li i{font-style:normal;color:var(--ink2)}
+.costs{display:grid;gap:6px}
+.costs h3{font-size:17px;margin-bottom:2px}
+.cost{border-left:3px solid var(--cel);padding:2px 0 2px 12px;font-size:13.5px}
+.cost b{display:block;font-weight:600;color:var(--ink)}
+.now{background:var(--deep);color:#fff;border-radius:8px;padding:10px 14px;font-size:14px}
+.now b{font-weight:600}
+/* method */
+.steps4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.st{border:1px solid var(--line);border-top:4px solid var(--cel);border-radius:8px;padding:14px 16px;position:relative;background:#fff;display:flex;flex-direction:column}
+.st:not(:last-child)::after{content:"";position:absolute;right:-13px;top:34px;border:7px solid transparent;border-left:9px solid var(--cel)}
+.st h3{font-size:17px;margin-bottom:8px}
+.st ul{margin:0;padding-left:16px;font-size:13.5px}
+.st li{margin:0 0 3px}
+.big{font:300 46px/1 var(--disp);color:var(--deep);margin:2px 0 6px}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.bar span{display:block;height:100%}
+.leg{font-size:13px;display:grid;gap:3px;margin-bottom:12px}
+.leg div{display:flex;gap:7px;align-items:center}
+.leg i{width:11px;height:11px;border-radius:2px;flex:none}
+.leg b{font-weight:600;margin-left:auto}
+.pr{font-size:13.5px;display:grid;gap:8px}
+.pr div{border-radius:6px;padding:6px 9px;border:1px solid}
+.pr b{font-weight:600}
+.p1{background:var(--vermbg);border-color:#E9A495;color:#7A1A0A}
+.p2{background:var(--orngbg);border-color:#F2B57A;color:#6E3300}
+.p3{background:#F2F3F5;border-color:var(--grey);color:#3B3D3E}
+.ph{background:var(--frost);border-color:#89CFCF;color:#1F5458}
+.srcs{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.55}
+/* priority slides */
+.strip{display:flex;flex-wrap:wrap;gap:5px;margin:-8px 0 12px}
+.chip{font-size:13px;border:1px solid;border-radius:999px;padding:2px 8px;opacity:.6}
+.chip.on{opacity:1;font-weight:500}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{font-size:18px}
+.pill{font-size:12.5px;border:1px solid;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.who{font-size:13px;color:var(--ink2)}
+.card ul{margin:0;padding-left:16px;font-size:13.5px}
+.card li{margin:0 0 3px}
+.lbl{font:600 13px var(--body);color:var(--navy);margin-top:2px}
+.q{font-size:13.5px;border-left:3px solid var(--verm);padding:1px 0 1px 10px}
+.rec{margin-top:auto;background:var(--frost);border:1px solid var(--mint);border-radius:8px;padding:9px 11px;font-size:13.5px}
+.rec b{display:block;font-weight:600;color:var(--deep);margin-bottom:2px}
+.base{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #E9A495;background:var(--vermbg);border-radius:10px;padding:9px 14px;margin-bottom:12px;font-size:13.5px}
+.base .pill{margin-top:2px;flex:none}
+.base b{font-weight:600}
+.rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;font-size:13.5px}
+.rest div{border:1px dashed var(--grey);border-radius:8px;padding:8px 12px}
+.rest b{font-weight:600}
+/* approach */
+.appr{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px}
+.rule{background:var(--deep);color:#fff;border-radius:10px;padding:14px 18px;font-size:15px;margin-bottom:14px}
+.rule h3{color:var(--mint);font-size:17px;margin-bottom:4px}
+.flow svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--ink2);margin-top:6px}
+ol.do{margin:0;padding-left:22px;font-size:14px}
+ol.do li{margin:0 0 7px;padding-left:2px}
+ol.do b{font-weight:600}
+.test{margin-top:10px;border:1px dashed var(--orngb);border-radius:8px;padding:8px 12px;font-size:13px}
+.test b{font-weight:600}
+/* options */
+.opts{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.ol3{display:grid;gap:10px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;font-size:13.5px}
+.opt h3{grid-column:1/-1;font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.opt.sug{border:2px solid var(--cel);background:#F5FAFE}
+.opt .tag{font:500 12.5px var(--body);color:#fff;background:var(--mid);border-radius:999px;padding:1px 9px}
+.opt i{font-style:normal;font-weight:600;color:var(--ink);display:block}
+.any{border-radius:8px;background:var(--frost);border:1px solid var(--mint);padding:9px 14px;font-size:13.5px}
+.any b{font-weight:600;color:var(--deep)}
+.nx h3{margin-bottom:8px}
+.qs{margin:12px 0 0;padding:12px 14px;border:1.5px solid var(--verm);border-radius:10px;font-size:14px}
+.qs h3{color:var(--verm);font-size:17px;margin-bottom:6px}
+.qs ul{margin:0;padding-left:18px}
+.qs li{margin:0 0 5px}
+.ai{font-size:12.5px;color:var(--ink2);margin-top:10px;line-height:1.45}
+/* controls */
+.ctl{position:fixed;right:10px;top:10px;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.94);border:1px solid var(--grey);border-radius:10px;padding:4px;transition:opacity .3s;z-index:5}
+body.idle .ctl{opacity:0}
+.ctl button{font:500 14px var(--body);color:var(--deep);background:#fff;border:1px solid var(--ink2);border-radius:6px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl span{font-size:14px;color:var(--ink2);padding:0 8px;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ctl{transition:none}.deck{scroll-behavior:auto}}
+/* narrow screens: one column, no scaling */
+@media(max-width:700px){
+body{overflow:auto;background:#fff}
+.deck{display:block;height:auto;overflow:visible}
+.slide{height:auto;width:auto;border-bottom:6px solid #DDE3EE}
+.cv{position:static;transform:none;width:auto;height:auto;padding:26px 18px 64px;box-shadow:none}
+h1{font-size:34px}h2{font-size:25px}
+.cover,.prob,.steps4,.cards,.appr,.opts,.rest,.layers,.figs,.opt{grid-template-columns:minmax(0,1fr)}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.band{grid-template-columns:minmax(0,1fr);gap:4px}
+.gl{margin:0 0 6px;border:1.5px dashed var(--navy);border-radius:0 0 8px 8px}
+.ghd{display:none}
+.st:not(:last-child)::after{display:none}
+.foot{left:18px;right:18px}
+.ctl{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 500 500"><g><g><path fill="#a9d9de" d="M364.5,28.4l113.7,66.1.5.5c-10-6.1-24.3-5.2-39.6,3.5l-204.1,117.5L34.5,99.9c-31.2-18.2-31.2-47.4,0-65.8,31.4-18.2,82.3-18.2,113.7,0l87.1,49.6,89.2-51.8"/><path fill="#a9d9de" d="M324.4,31.9c15.6-9.2,29.5-9.6,40.1-3.5"/><ellipse fill="#2687c9" cx="91.6" cy="66.8" rx="48.3" ry="27.8"/><path fill="#30509d" d="M351,379.8c0,18.2-6.1,30.9-16.5,37l-116.3,66.6h0c10-6.1,16.5-18.7,16.5-37v-230.7l203.8-117.5c30.9-17.9,56.1-3.1,56.1,33.5s-25.2,80.5-56.1,98.4l-87.5,50.9v98.8h0Z"/><ellipse fill="#a9d9de" cx="439" cy="164.3" rx="48.3" ry="27.8" transform="translate(80.8 466.7) rotate(-60.7)"/><ellipse fill="#a9d9de" cx="439" cy="164.3" rx="48.3" ry="27.8" transform="translate(80.8 466.7) rotate(-60.7)"/><path fill="#2687c9" d="M122,381.5c0,36.6,25.2,80.5,56.1,98.4,30.9,17.9,56.1,3.1,56.1-33.5v-230.7L34.2,99.4c-15.3-9.2-23.1-20.9-23.1-32.6v133.2c0,11.8,7.8,23.9,23.5,32.6l87.5,50.5v98.4h-.1Z"/><ellipse fill="#30509d" cx="178.7" cy="414.2" rx="27.8" ry="48.3" transform="translate(-179.8 140.5) rotate(-29.3)"/><path fill="#92d0d2" d="M331.2,28l114.4,66.6c11.3-4.8,22.2-5.2,30-1.4h0l-111.8-65.3"/><path fill="#92d0d2" d="M464.2,176l-47.9-27.8c-1.4,2.6-3.1,5.2-4.3,7.8l47.9,27.8c1.4-2.6,3.1-5.2,4.3-7.8h0Z"/><path fill="#92d0d2" d="M405,184.3c0,21.7,15.3,30.9,34,20,5.7-3.5,10.9-7.8,15.6-13.5l-45.7-26.9c-2.6,7-4,13.5-4,20.5h.1Z"/><path fill="#1977bc" d="M57.1,46.8c-9.2,5.7-13.9,12.7-13.9,20s4.8,14.4,14.4,19.6c6.1,3.5,13,5.7,20.5,7v-53.7c-7.4,1.4-14.8,4-20.9,7Z"/><path fill="#1977bc" d="M86.8,39v55.2h8.7v-55.2s-8.7,0-8.7,0Z"/><path fill="#3695d2" d="M11.1,66.8v133.2c0,10,5.7,20,17,28.8V95.2c-11.3-8.3-17-18.2-17-28.3h0Z"/><path fill="#264593" d="M218.2,483.8q0-.2,0,0l116.3-66.6c8.7-5.2,14.8-15.6,16.1-30l-116.3,66.6c-1.4,14.4-7,24.3-16.1,30h0Z"/><g><line fill="none" x1="109.4" y1="416.6" x2="109.4" y2="416.6"/><line fill="none" x1="225.6" y1="350.1" x2="225.6" y2="350.1"/></g><g><line fill="none" x1="237.4" y1="368.5" x2="237.4" y2="368.5"/><line fill="none" x1="121.2" y1="435.1" x2="121.2" y2="435.1"/></g><path fill="#264593" d="M178.6,374.5c-18.7-10.9-35.1-1.7-34,20,.7,13.3,3.6,19.3,3.8,19.8s0,0,0,0l45.8-26.4s0,0,0,0c-4.8-5.7-10-10.4-15.6-13.5h-.1Z"/><path fill="#264593" d="M199.6,395l-47.9,27.4c1.4,2.6,2.6,5.2,4.3,7.8l48.3-27.4c-1.7-2.6-3.1-5.2-4.8-7.8Z"/></g></g></symbol></svg>
+<main class="deck" id="deck" tabindex="-1" aria-label="Slides">
+
+<!-- 1 COVER -->
+<section class="slide" id="start" aria-label="Slide 1 of 7: title">
+<div class="cv">
+<div class="fill cover">
+<div>
+<div class="logo" role="img" aria-label="Trust Over IP Foundation"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 420"><g><g><g><g><path fill="#274596" d="M598,204.7h-34.5v-107.4h-46.1v-30.4h126.7v30.4h-46.1v107.4h0Z"/><path fill="#274596" d="M706.9,165.1h-14.2v39.5h-34V66.8c14.2-.5,36.5-1,55.2-1,35.5,0,57.8,17.2,57.8,49.2s-9.1,33.4-23.8,41.6l32.9,48.1h-40.5l-25.3-39.5h-8.1ZM714,136.3c14.2,0,23.3-8.6,23.3-21.3s-9.1-20.3-24.8-20.3h-20.3v41h21.8v.5h0Z"/><path fill="#274596" d="M920.3,142.3c0,41-24.8,65.4-64.9,65.4s-64.4-24.3-64.4-65.4v-75.5h34.5v75.5c0,21.3,11.7,33.4,29.9,33.4s30.4-12.2,30.4-33.4v-75.5h34.5v75.5h0Z"/><path fill="#274596" d="M1046.5,103.3c-19.3-6.1-36.5-9.1-48.1-9.1s-19.3,3.5-19.3,12.2,11.1,11.1,30.4,15.2c28.4,6.1,47.1,15.2,47.1,41.6s-22.8,44.6-57.8,44.6-40-4.1-61.3-12.2l7.6-30.4c22.3,8.1,40,11.7,52.2,11.7s22.3-4.1,22.3-11.7c0-11.1-15.7-13.2-32.9-16.7-30.9-6.6-45.1-16.2-45.1-40.5s21.8-43.6,56.3-43.6,41.6,4.1,55.7,9.1l-7.1,29.9h0Z"/><path fill="#274596" d="M1144.8,204.7h-34.5v-107.4h-46.1v-30.4h126.7v30.4h-46.1v107.4h0Z"/></g><g><path fill="#274596" d="M661.3,318.2c0,43.1-29.4,72-72.5,72s-72.5-28.9-72.5-72,29.4-72,72.5-72,72.5,28.9,72.5,72ZM646.1,318.2c0-35-23.3-58.3-57.8-58.3s-57.3,23.3-57.3,58.3,23.3,58.8,57.3,58.8,57.8-23.8,57.8-58.8Z"/><path fill="#274596" d="M720.1,387.1l-43.6-93.8h15.2l36,77.5,35.5-77.5h15.2l-43.6,93.8h-14.7Z"/><path fill="#274596" d="M878.7,334.9c0,4.6,0,6.1-1,10.6h-78c2,19.3,15.7,31.9,36.5,31.9s21.8-2,34.5-5.1l2,11.1c-12.2,3.5-22.8,6.6-37,6.6-31.9,0-50.7-20.8-50.7-50.2s20.3-49.7,48.7-49.7,45.1,17.2,45.1,44.6v.2ZM799.7,334.9h66.4c0-20.3-13.2-32.9-31.9-32.9s-32.9,12.7-34.5,32.9Z"/><path fill="#274596" d="M954.7,305c-13.7,0-24.3.5-38.5,2v80.1h-14.2v-91.2c17.2-3,34.5-5.1,52.2-5.1v14.2h.5Z"/><path fill="#274596" d="M1052.6,387.1h-34.5v-137.8h34.5v137.8Z"/><path fill="#274596" d="M1192.4,298.4c0,31.4-23.3,51.2-59.8,51.2h-19.3v37.5h-34v-137.8c16.2-1,34.5-1.5,53.2-1.5,36.5,0,59.8,18.8,59.8,50.7h.1ZM1134.6,320.2c14.2,0,23.8-8.1,23.8-21.3s-10.1-21.3-23.8-21.3-14.2,0-21.3.5v42.1h21.3Z"/></g></g><path fill="#a9d9de" d="M319,9.8l100.9,58.7.4.4c-8.8-5.4-21.6-4.6-35.2,3.1l-181.2,104.3L26.1,73.2C-1.7,57.1-1.7,31.1,26.1,14.9,53.9-1.3,99.1-1.3,126.9,14.9l77.3,44,79.2-46"/><path fill="#a9d9de" d="M283.4,13c13.9-8.1,26.2-8.5,35.6-3.1"/><ellipse fill="#2687c9" cx="76.7" cy="43.9" rx="42.9" ry="24.7"/><path fill="#30509d" d="M307,321.7c0,16.2-5.4,27.4-14.7,32.9l-103.2,59.1h0c8.8-5.4,14.7-16.6,14.7-32.9v-204.8l180.9-104.3c27.4-15.9,49.8-2.7,49.8,29.7s-22.4,71.4-49.8,87.3l-77.7,45.2v87.7h0Z"/><ellipse fill="#a9d9de" cx="385.1" cy="130.5" rx="42.9" ry="24.7" transform="translate(82.8 402.4) rotate(-60.7)"/><ellipse fill="#a9d9de" cx="385.1" cy="130.5" rx="42.9" ry="24.7" transform="translate(82.8 402.4) rotate(-60.7)"/><path fill="#2687c9" d="M103.7,323.2c0,32.5,22.4,71.4,49.8,87.3,27.4,15.9,49.8,2.7,49.8-29.7v-204.8L25.8,72.8c-13.6-8.1-20.5-18.6-20.5-28.9v118.3c0,10.4,6.9,21.2,20.9,28.9l77.7,44.8v87.3h-.1Z"/><ellipse fill="#30509d" cx="154.1" cy="352.2" rx="24.7" ry="42.9" transform="translate(-152.7 120.5) rotate(-29.3)"/><path fill="#92d0d2" d="M289.4,9.5l101.6,59.1c10-4.2,19.7-4.6,26.6-1.2h0l-99.3-58"/><path fill="#92d0d2" d="M407.5,140.9l-42.5-24.7c-1.2,2.3-2.7,4.6-3.8,6.9l42.5,24.7c1.2-2.3,2.7-4.6,3.8-6.9h0Z"/><path fill="#92d0d2" d="M354.9,148.2c0,19.3,13.6,27.4,30.1,17.8,5-3.1,9.6-6.9,13.9-12l-40.6-23.9c-2.3,6.2-3.5,12-3.5,18.2h.1Z"/><path fill="#1977bc" d="M46.2,26.1c-8.1,5-12.4,11.3-12.4,17.8s4.2,12.8,12.8,17.4c5.4,3.1,11.6,5,18.2,6.2V19.9c-6.5,1.2-13.2,3.5-18.6,6.2Z"/><path fill="#1977bc" d="M72.5,19.2v49h7.7V19.2s-7.7,0-7.7,0Z"/><path fill="#3695d2" d="M5.3,43.9v118.3c0,8.8,5,17.8,15.1,25.5v-118.6c-10-7.3-15.1-16.2-15.1-25.1h0Z"/><path fill="#264593" d="M189.1,414.1q0-.2,0,0l103.2-59.1c7.7-4.6,13.2-13.9,14.3-26.6l-103.2,59.1c-1.2,12.8-6.2,21.6-14.3,26.6h0Z"/><g><line fill="none" x1="92.6" y1="354.4" x2="92.6" y2="354.4"/><line fill="none" x1="195.7" y1="295.4" x2="195.7" y2="295.4"/></g><g><line fill="none" x1="206.1" y1="311.7" x2="206.1" y2="311.7"/><line fill="none" x1="103" y1="370.8" x2="103" y2="370.8"/></g><path fill="#264593" d="M154,317c-16.6-9.6-31.2-1.5-30.1,17.8.6,11.8,3.2,17.2,3.4,17.6s0,0,0,0l40.7-23.4s0,0,0,0c-4.2-5-8.8-9.2-13.9-11.9h-.1Z"/><path fill="#264593" d="M172.6,335.2l-42.5,24.3c1.2,2.3,2.3,4.6,3.8,6.9l42.9-24.3c-1.5-2.3-2.7-4.6-4.2-6.9Z"/></g></g></svg></div>
+<p class="kick">Decentralized Trust Graph Working Group · Session of 2 December 2026</p>
+<h1>Four layers, one system: should we align our terms now?</h1>
+<p class="lede">The Human Trust Experience (HTX), Trust Tasks, Credentials and Zero-Knowledge Proof (ZKP) task forces each describe one layer of the same system. The Verifiable Trust Infrastructure (VTI) specification composes them, the First Person Project white paper tells the story, and the Risk Assessment and Harms Prevention (RAHP) toolkit assesses the risks. They share one glossary, and it covers one layer.</p>
+<div class="figs">
+<div class="fig"><b>71</b><span>shared terms compared across seven sources</span></div>
+<div class="fig hot"><b>33</b><span>words that mean different things in different documents</span></div>
+<div class="fig"><b>48</b><span>terms missing from the DTG Glossary</span></div>
+<div class="fig"><b>42</b><span>first-priority terms, in six groups</span></div>
+</div>
+</div>
+<div>
+<div class="ask">
+<h3>The question for today</h3>
+<p>Do we align terminology now, align only where divergence breaks things, or leave it until the specifications settle? And if we go ahead, how?</p>
+<ol>
+<li>The problem</li>
+<li>How we looked</li>
+<li>Priority groups, with questions and recommendations</li>
+<li>A proposed approach</li>
+<li>Options and next steps, for discussion</li>
+</ol>
+</div>
+<p class="meta">Prepared by Nicky Hickman, DTGWG co-chair and RAHP Task Force chair, from the DTG alignment map and terminology register v0.5 (1 December 2026). A working proposal: not agreed with any task force.</p>
+</div>
+</div>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" id="problem" aria-label="Slide 2 of 7: the problem">
+<div class="cv">
+<p class="kick">The problem</p>
+<h2>The glossary should hold the layers together. Today it covers one, and it is ten months behind</h2>
+<div class="fill prob">
+<div>
+<div class="across"><span>Across all four:</span><span class="x">VTI composes them</span><span class="x">White paper tells the story</span><span class="x">RAHP assesses the risks</span></div>
+<div class="layers" role="img" aria-label="Four layers with their DTG Glossary coverage. Human experience, HTX: not covered. Exchange and decision, Trust Tasks: only a link to the ToIP meaning of trust task. Durable claims, Credentials: covered but dated January 2026. Private proofs, ZKP: not covered.">
+<span></span><span class="ghd">In the DTG Glossary</span>
+<div class="band l1"><div><h3>Human experience</h3><small>HTX task force</small></div><p>What each person understands, decides and feels: trust moments, trust flows, patterns</p></div>
+<div class="gl top"><b>Not covered</b>No HTX term has an entry</div>
+<div class="band l2"><div><h3>Exchange and decision</h3><small>Trust Tasks task force</small></div><p>What is exchanged and how a change is decided: trust tasks, ceremonies, verdicts</p></div>
+<div class="gl"><b>Not covered</b>One link to the ToIP meaning of trust task</div>
+<div class="band l3"><div><h3>Durable claims</h3><small>Credentials task force</small></div><p>What stays true afterwards, the graph itself: nodes, edges, seven credential types</p></div>
+<div class="gl out"><b>Covered, out of date</b>Dated January 2026: retired terms still in, new ones missing</div>
+<div class="band l4"><div><h3>Private proofs</h3><small>ZKP task force</small></div><p>What can be shown about the graph without revealing it: disclosure sets, nullifiers</p></div>
+<div class="gl bot"><b>Not covered</b>27 terms defined in its own repository</div>
+</div>
+<div class="now" style="margin-top:14px"><b>Why now.</b> Four specifications are in working draft, implementations are being built and pilots are starting. Divergence fixed now costs edits; fixed after pilots, it costs migrations.</div>
+</div>
+<div class="side">
+<div class="word">
+<h3>One word, four meanings: registry</h3>
+<ul>
+<li><i>Trust Tasks</i><span>a registry of task type identifiers and response types</span></li>
+<li><i>Credentials, VTI, white paper</i><span>the trust registry: anchors, members and policies</span></li>
+<li><i>ZKP</i><span>a verification registry of independent reproductions</span></li>
+<li><i>RAHP</i><span>the risk register</span></li>
+</ul>
+</div>
+<div class="costs">
+<h3>Impacts of non-alignment</h3>
+<div class="cost"><b>Conformance and assurance tests</b>Two test authors read the same MUST differently, and both claim conformance.</div>
+<div class="cost"><b>Interoperability</b>Two implementations that each follow "the specification" fail where they meet.</div>
+<div class="cost"><b>Building across layers</b>The rooms are specified; the doors between them are not.</div>
+<div class="cost"><b>Safety</b>Read a delegation credential as conferring authority, and it grants more than was given.</div>
+</div>
+</div>
+</div>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+
+<!-- 3 METHOD -->
+<section class="slide" id="method" aria-label="Slide 3 of 7: method">
+<div class="cv">
+<p class="kick">How we looked</p>
+<h2>We compared every shared term across seven sources, then sorted them by what divergence breaks</h2>
+<div class="fill steps4">
+<div class="st">
+<h3>Read the sources</h3>
+<ul>
+<li><a href="https://github.com/trustoverip/dtgwg-htx-tf">HTX</a> taxonomy and edition 1</li>
+<li><a href="https://trusttasks.org/SPEC.md">Trust Tasks</a>, working draft 0.7.0</li>
+<li><a href="https://github.com/trustoverip/dtgwg-cred-spec">Credentials</a>, working draft 0.7.0</li>
+<li><a href="https://github.com/trustoverip/dtgwg-zkp-spec">ZKP</a> specification, all 27 terms</li>
+<li><a href="https://github.com/trustoverip/dtgwg-vti-spec">VTI</a>, working draft 0.2.0, all 48 terms</li>
+<li>First Person Project white paper 2.0</li>
+<li><a href="https://github.com/trustoverip/dtgwg-rahp-tf">RAHP</a> toolkit vocabularies and data</li>
+</ul>
+<p class="note" style="margin-top:8px">Checked against the <a href="https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/442073089/DTG+Glossary">DTG Glossary</a> and the <a href="https://glossary.trustoverip.org/">ToIP Main Glossary</a>.</p>
+</div>
+<div class="st">
+<h3>Build one register</h3>
+<p class="big">71</p>
+<p style="font-size:13.5px">terms or term families used by more than one group, or needed by them.</p>
+<ul style="margin-top:8px">
+<li>The meaning in each source, quoted where possible</li>
+<li>Whether the DTG Glossary has it, and whether it is current</li>
+<li>A draft action for each term</li>
+</ul>
+</div>
+<div class="st">
+<h3>Classify on two axes</h3>
+<p class="lbl">Do the sources agree?</p>
+<div class="bar" aria-hidden="true"><span style="width:46.5%;background:var(--verm)"></span><span style="width:32.4%;background:var(--orngb)"></span><span style="width:14.1%;background:var(--grey)"></span><span style="width:7%;background:var(--cel)"></span></div>
+<div class="leg">
+<div><i style="background:var(--verm)"></i>Same word, different meaning<b>33</b></div>
+<div><i style="background:var(--orngb)"></i>Same idea, different words<b>23</b></div>
+<div><i style="background:var(--grey)"></i>One source only<b>10</b></div>
+<div><i style="background:var(--cel)"></i>Aligned<b>5</b></div>
+</div>
+<p class="lbl">Is it in the DTG Glossary?</p>
+<div class="bar" aria-hidden="true"><span style="width:67.6%;background:var(--deep)"></span><span style="width:21.1%;background:var(--orngb)"></span><span style="width:9.9%;background:var(--mint)"></span><span style="width:1.4%;background:var(--verm)"></span></div>
+<div class="leg">
+<div><i style="background:var(--deep)"></i>Missing<b>48</b></div>
+<div><i style="background:var(--orngb)"></i>Out of date<b>15</b></div>
+<div><i style="background:var(--mint)"></i>Current<b>7</b></div>
+<div><i style="background:var(--verm)"></i>To retire<b>1</b></div>
+</div>
+</div>
+<div class="st">
+<h3>Group and prioritise</h3>
+<p style="font-size:13.5px">Nine groups of related terms. Each was tested against the impacts of non-alignment:</p>
+<ul style="margin:4px 0 10px">
+<li><b>Conformance:</b> is it in MUST or SHOULD sentences?</li>
+<li><b>Interoperability:</b> does it cross a boundary between specifications?</li>
+<li><b>Safety:</b> could a misreading over-grant or hide who is responsible?</li>
+</ul>
+<div class="pr">
+<div class="p1"><b>First: 42 terms.</b> Fails a test now. The entity model comes first: everything rests on it.</div>
+<div class="p2"><b>Second: 18 terms.</b> Affects privacy and understanding; mostly agreed.</div>
+<div class="p3"><b>Third: 11 terms.</b> Needs a glossary entry; little conflict.</div>
+</div>
+</div>
+</div>
+<p class="disc"><b>For discussion:</b> the priorities are a judgement against these tests, not a score; order within the first priority follows what a pilot or open decision is waiting on. Do they match what each task force sees? Usage counts come from keyword search and are approximate.</p>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+
+<!-- 4 PRIORITIES 1 -->
+<section class="slide" id="priorities" aria-label="Slide 4 of 7: priority groups, part one">
+<div class="cv">
+<p class="kick">Priority groups, 1 of 2</p>
+<h2>Acting for others, membership and exchange seams carry most risk</h2>
+<div class="base"><span class="pill p1">First · 5 terms</span><p><b>The foundation: entity, party, actor and role.</b> Every group below depends on who acts, for whom, and who answers for it. <b>Recommendation:</b> adopt the ToIP Main Glossary model, in which a party has the say and an actor acts for it. This work is under way.</p></div>
+<div class="fill cards">
+<div class="card">
+<div class="hd"><h3>Acting for others</h3><span class="pill p1">First · 7 terms</span></div>
+<p class="who">Delegation, authority, principal, guardian, agent</p>
+<ul>
+<li>Credentials: a delegation credential acts in another's name; an authority credential, as yourself.</li>
+<li>White paper: a delegation credential "delegates authority". VTI: delegation lives only in access control entries.</li>
+<li>The principal is the controller (white paper), or may be software (VTI).</li>
+</ul>
+<p class="lbl">Key questions</p>
+<p class="q">Where does delegation live: in a credential, or in a VTI access control entry?</p>
+<p class="q">Is the principal the party acted for, or whoever holds the keys?</p>
+<div class="rec"><b>Recommendation</b>A one-page crosswalk of principal, controller, delegate, agent and guardian, agreed across the groups; then a note to the white paper editors.</div>
+</div>
+<div class="card">
+<div class="hd"><h3>Membership and vouching</h3><span class="pill p1">First · 9 terms</span></div>
+<p class="who">Member, vouching, witness, invitation, trust community</p>
+<ul>
+<li>Credentials needs the member's acknowledgement as consent; the white paper and VTI need only the community's credential.</li>
+<li>Is a relationship credential a vouch? White paper: yes. ZKP: the community decides.</li>
+<li>"Witness" has five senses; "member" is also a JSON field.</li>
+</ul>
+<p class="lbl">Key questions</p>
+<p class="q">Does membership need the member's acknowledgement?</p>
+<p class="q">Is "vouched" a property of a credential, or of a community's rules?</p>
+<div class="rec"><b>Recommendation</b>Adopt the ZKP rule: a credential is evidence; the community decides if it is a vouch. Fix the white paper's membership wording. The Linux Foundation pilot depends on it.</div>
+</div>
+<div class="card">
+<div class="hd"><h3>Exchange seams</h3><span class="pill p1">First · 15 terms</span></div>
+<p class="who">Flow, step, ceremony, outcome, binding, issuer</p>
+<ul>
+<li>A trust flow (HTX: one person, one job) is not a ceremony's flow (Trust Tasks: several parties). In ZKP, a ceremony is a trusted setup.</li>
+<li>Outcomes differ: verdicts, proof outcomes, HTX states, VTI's "indeterminate".</li>
+<li>Three decisions here are already open.</li>
+</ul>
+<p class="lbl">Key questions</p>
+<p class="q">How do trust flows map to ceremonies, and who owns the rule?</p>
+<p class="q">Who owns the core trust task protocols specification?</p>
+<div class="rec"><b>Recommendation</b>HTX and Trust Tasks agree the mapping rule. One outcome map lines up verdicts, proof outcomes and what a person sees.</div>
+</div>
+</div>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+
+<!-- 5 PRIORITIES 2 -->
+<section class="slide" id="priorities-2" aria-label="Slide 5 of 7: priority groups, part two">
+<div class="cv">
+<p class="kick">Priority groups, 2 of 2</p>
+<h2>Assurance, registries and identity: one decision unblocks each</h2>
+<div class="strip" id="strip2"></div>
+<div class="fill cards">
+<div class="card">
+<div class="hd"><h3>Assurance and risk</h3><span class="pill p1">First · 6 terms</span></div>
+<p class="who">Conformance, assurance, control, acceptance, severity</p>
+<ul>
+<li>Nothing defines conformance and assurance apart; RAHP calls an assurance test "the audit criterion for conformance claims".</li>
+<li>"Control" and "acceptance" mean other things in RAHP.</li>
+<li>RAHP's data still uses the four retired identifier types, on 55 lines.</li>
+</ul>
+<p class="lbl">Key question</p>
+<p class="q">Do we define conformance and assurance apart, so a passing test is not read as proof that people are protected?</p>
+<div class="rec"><b>Recommendation</b>Define both in the glossary. RAHP re-expresses its records in current terms and checks each affected risk still holds; it can start now.</div>
+</div>
+<div class="card">
+<div class="hd"><h3>Registries and anchors</h3><span class="pill p1">First · 5 terms</span></div>
+<p class="who">Registry, trust anchor, initiator, recognition</p>
+<ul>
+<li>Four registries under one word (see the problem slide).</li>
+<li>"Trust anchor" names the people who anchor a community (Credentials) and the community as a root of trust (white paper).</li>
+<li>The registry interface that ZKP proofs need has no owner.</li>
+</ul>
+<p class="lbl">Key question</p>
+<p class="q">Who owns the registry interface, and what must a registry expose for a proof?</p>
+<div class="rec"><b>Recommendation</b>A qualified name for every registry: trust, task type, verification, risk. Name the interface owner first; this group waits on it.</div>
+</div>
+<div class="card">
+<div class="hd"><h3>Identity and correlation</h3><span class="pill p2">Second · 10 terms</span></div>
+<p class="who">Persona, correlation scope, pseudonym, context</p>
+<ul>
+<li>Credentials and ZKP largely agree.</li>
+<li><b>One first-priority item:</b> VTI's "DID classes" (relationship, persona, service) reuse names Credentials has retired, and its persona means nearly the opposite.</li>
+<li>HTX and RAHP also use "persona" for archetypes of people.</li>
+</ul>
+<p class="lbl">Key question</p>
+<p class="q">Will VTI rename its DID classes and map them to correlation scope?</p>
+<div class="rec"><b>Recommendation</b>Map class and correlation scope as two axes, and rename VTI's classes. Say "design persona" for archetypes.</div>
+</div>
+</div>
+<div class="rest">
+<div><b>Evidence and disclosure, second priority (4 terms).</b> Quick wins: HTX and RAHP reuse ZKP's "does not establish" lists and its disclosure set.</div>
+<div><b>Layer-specific terms, third priority (10 terms).</b> Glossary entries only, such as trust moment and construction record.</div>
+<div><b>Versions, across all groups.</b> Each specification states the minimum version of the others, and of the glossary, that it relies on.</div>
+</div>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+
+<!-- 6 APPROACH -->
+<section class="slide" id="approach" aria-label="Slide 6 of 7: proposed approach">
+<div class="cv">
+<p class="kick">Proposed approach</p>
+<h2>One home per term, kept in GitHub with Spec-Up-T</h2>
+<div class="fill appr">
+<div>
+<div class="rule"><h3>The rule</h3>Every term has one owner: the group whose layer it belongs to. Only the owner defines it; everyone else links to it, or copies it in unchanged with a usage note. Words that collide get qualified names.</div>
+<figure class="flow" style="margin:0">
+<svg viewBox="0 0 640 300" role="img" aria-label="Owning specifications and the ToIP Main Glossary feed their terms into a new DTG Glossary repository. Specifications link back to shared terms. The white paper, HTX patterns and RAHP toolkit link to the glossary, and the old Google doc is frozen with a pointer." font-family="Inter, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0072BE"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<rect x="2" y="4" width="118" height="50" rx="7" fill="#E7ECF9" stroke="#1445CA"/><text x="61" y="25" font-weight="600" fill="#1D1F20">Credentials</text><text x="61" y="42" fill="#5B5D60">credential terms</text>
+<rect x="130" y="4" width="118" height="50" rx="7" fill="#E8F4FC" stroke="#2EA4F0"/><text x="189" y="25" font-weight="600" fill="#1D1F20">Trust Tasks</text><text x="189" y="42" fill="#5B5D60">exchange terms</text>
+<rect x="258" y="4" width="118" height="50" rx="7" fill="#ECECF7" stroke="#000087"/><text x="317" y="25" font-weight="600" fill="#1D1F20">ZKP</text><text x="317" y="42" fill="#5B5D60">proof terms</text>
+<rect x="386" y="4" width="118" height="50" rx="7" fill="#fff" stroke="#818385"/><text x="445" y="25" font-weight="600" fill="#1D1F20">VTI</text><text x="445" y="42" fill="#5B5D60">composition terms</text>
+<rect x="514" y="4" width="124" height="50" rx="7" fill="#fff" stroke="#818385"/><text x="576" y="25" font-weight="600" fill="#1D1F20">ToIP Main</text><text x="576" y="42" fill="#5B5D60">entity, party, actor</text>
+<rect x="2" y="112" width="636" height="76" rx="10" fill="#EEFCFC" stroke="#274596" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="320" y="136" font-weight="600" font-size="15" fill="#000087">DTG Glossary: a new Spec-Up-T repository</text>
+<text x="320" y="157" fill="#1D1F20">copies each owner's terms in · defines shared and HTX terms</text>
+<text x="320" y="176" fill="#1D1F20">usage notes for colliding words · one crosswalk page across the layers</text>
+<rect x="2" y="244" width="200" height="50" rx="7" fill="#fff" stroke="#818385"/><text x="102" y="265" font-weight="600" fill="#1D1F20">White paper</text><text x="102" y="282" fill="#5B5D60">links to entries</text>
+<rect x="220" y="244" width="200" height="50" rx="7" fill="#fff" stroke="#818385"/><text x="320" y="265" font-weight="600" fill="#1D1F20">HTX patterns, RAHP</text><text x="320" y="282" fill="#5B5D60">link to entries</text>
+<rect x="438" y="244" width="200" height="50" rx="7" fill="#fff" stroke="#BCBDBF" stroke-dasharray="5 4"/><text x="538" y="265" font-weight="600" fill="#1D1F20">Google doc glossary</text><text x="538" y="282" fill="#5B5D60">frozen, points to it</text>
+</g>
+<g stroke="#0072BE" stroke-width="1.4" fill="none">
+<line x1="50" y1="54" x2="50" y2="110" marker-end="url(#ah)"/><line x1="178" y1="54" x2="178" y2="110" marker-end="url(#ah)"/><line x1="306" y1="54" x2="306" y2="110" marker-end="url(#ah)"/><line x1="434" y1="54" x2="434" y2="110" marker-end="url(#ah)"/><line x1="566" y1="54" x2="566" y2="110" marker-end="url(#ah)"/>
+<line x1="82" y1="112" x2="82" y2="56" stroke-dasharray="4 3" marker-end="url(#ah)"/><line x1="210" y1="112" x2="210" y2="56" stroke-dasharray="4 3" marker-end="url(#ah)"/><line x1="338" y1="112" x2="338" y2="56" stroke-dasharray="4 3" marker-end="url(#ah)"/><line x1="466" y1="112" x2="466" y2="56" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<line x1="102" y1="188" x2="102" y2="242" marker-end="url(#ah)"/><line x1="320" y1="188" x2="320" y2="242" marker-end="url(#ah)"/><line x1="538" y1="188" x2="538" y2="242" marker-end="url(#ah)"/>
+</g>
+</svg>
+<figcaption class="cap">Solid arrows: definitions copied into the glossary from their owner. Dashed: specifications link back to shared terms instead of redefining them. HTX has no specification, so its terms are defined in the glossary. ZKP already works this way with Credentials.</figcaption>
+</figure>
+</div>
+<div>
+<h3 style="margin-bottom:10px">Steps, if the group agrees</h3>
+<ol class="do">
+<li><b>Agree the rule</b> and a table of owners: which group owns which kind of term.</li>
+<li><b>Create the glossary repository</b> from the Spec-Up-T starter, seeded from the current Credentials terms folder (51 files), not the Google doc. Freeze the Google doc with a pointer.</li>
+<li><b>Turn copies into references:</b> each group keeps only the terms it owns and links to the rest.</li>
+<li><b>Add usage notes and a crosswalk</b> for the colliding words: registry, member, witness, delegation, persona and the others.</li>
+<li><b>Connect every specification and pin versions.</b> Each states the minimum glossary version it relies on. VTI's terminology section already expects this.</li>
+<li><b>Set up a light change process:</b> a term proposal form, review by the owning task force, and a comment steward for people who prefer Google Docs.</li>
+<li><b>Bring the readers in:</b> the white paper's next version, HTX patterns and RAHP link to glossary entries.</li>
+</ol>
+<div class="test"><b>To test before step 2:</b> copying a term that is itself a copy; adding a local note under a copied term; how well the Word export reads as a Google Doc.</div>
+</div>
+</div>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+
+<!-- 7 OPTIONS AND NEXT STEPS -->
+<section class="slide" id="next" aria-label="Slide 7 of 7: options and next steps">
+<div class="cv">
+<p class="kick">For discussion</p>
+<h2>Align now, align where it breaks things, or wait? Three ways forward</h2>
+<div class="fill opts">
+<div class="ol3">
+<div class="opt">
+<h3>Align everything now</h3>
+<div><i>What it means</i>All 71 terms get one home; the glossary repository is set up now.</div>
+<div><i>Trade-off</i>One reference before pilots build in the differences, but it asks for editor time from five groups while the specifications are still moving.</div>
+</div>
+<div class="opt sug">
+<h3>Align the first-priority groups now, the rest as they settle <span class="tag">Suggested</span></h3>
+<div><i>What it means</i>Six groups, 42 terms, each with a named owner, starting with the entity model. The glossary records each decision as it lands; second and third priority wait.</div>
+<div><i>Trade-off</i>Fixes what breaks conformance, interoperability and safety, with a smaller ask. Two ways of working run side by side for a while.</div>
+</div>
+<div class="opt">
+<h3>Wait until the specifications settle</h3>
+<div><i>What it means</i>No glossary work now beyond what each group does for itself.</div>
+<div><i>Trade-off</i>No effort taken from drafting. Implementers and pilots learn the divergent model first, much of it from the white paper, and fixing it later means migrations.</div>
+</div>
+<div class="any"><b>Worth doing whichever we choose:</b> usage notes for registry, member, witness and delegation; a minimum-version statement in each specification; a note to the white paper editors on the delegation and membership credential wording.</div>
+</div>
+<div class="nx">
+<h3>Next steps, if we go ahead</h3>
+<ol class="do">
+<li>Entity, party, actor and role: finish the model the rest builds on</li>
+<li>Acting for others: the crosswalk, with Credentials, Trust Tasks, VTI, HTX and RAHP</li>
+<li>Membership and vouching, ahead of the Linux Foundation pilot</li>
+<li>Exchange seams: record the open decisions as they land</li>
+<li>RAHP: re-express its records that use retired terms</li>
+<li>Registries: name an owner for the registry interface</li>
+<li>The glossary repository and version statements</li>
+</ol>
+<div class="qs"><h3>Questions for the room</h3><ul>
+<li>Do we adopt one home per term? Who edits the glossary?</li>
+<li>Which task force owns the core trust task protocols specification?</li>
+<li>Who takes the acting-for-others crosswalk?</li>
+</ul></div>
+<p class="ai">AI transparency: drafted by Claude Opus 5.5 (Anthropic) as author, under the direction of Nicky Hickman, author of record, who is responsible for the content (Regulation (EU) 2024/1689, Art. 50). Groupings, priorities and recommendations are readings for the group to test.</p>
+</div>
+</div>
+<div class="foot"><svg aria-hidden="true"><use href="#mk"/></svg><span>Trust Over IP Foundation · Decentralized Trust Graph Working Group</span><span class="r">Draft for discussion</span></div>
+</div>
+</section>
+</main>
+
+<nav class="ctl" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&larr;</button>
+<span id="pos" aria-live="polite">1 / 7</span>
+<button type="button" id="nextb" aria-label="Next slide">&rarr;</button>
+<button type="button" id="fs">Full screen</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const pos=document.getElementById('pos'),prev=document.getElementById('prev'),next=document.getElementById('nextb');
+const G=[['Entity model',5,'p1',1],['Acting for others',7,'p1',1],['Membership',9,'p1',1],['Exchange seams',15,'p1',1],['Assurance and risk',6,'p1',2],['Registries',5,'p1',2],['Identity',10,'p2',2],['Evidence',4,'p2',0],['Layer-specific',10,'p3',0]];
+const strip=n=>G.map(g=>`<span class="chip ${g[2]}${g[3]===n?' on':''}">${g[0]} · ${g[1]}</span>`).join('');
+document.getElementById('strip2').innerHTML=strip(2);
+const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720));
+const cur=()=>Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));
+const show=()=>{const i=cur();pos.textContent=`${i+1} / ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;};
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'});try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}};
+const narrow=()=>matchMedia('(max-width:700px)').matches;
+prev.addEventListener('click',()=>go(cur()-1));
+next.addEventListener('click',()=>go(cur()+1));
+document.getElementById('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(narrow()||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(cur()+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(cur()-1)}
+ else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(slides.length-1)}});
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(show,60)},{passive:true});
+let idle;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),2500)};
+addEventListener('mousemove',wake);addEventListener('keydown',wake);addEventListener('touchstart',wake,{passive:true});
+const ro=new ResizeObserver(()=>{const i=cur();fit();if(!narrow())deck.scrollLeft=i*deck.clientWidth;show()});ro.observe(document.documentElement);
+fit();
+const h=location.hash.slice(1),hi=slides.findIndex(s=>s.id===h);
+if(hi>0&&!narrow())requestAnimationFrame(()=>{deck.scrollLeft=hi*deck.clientWidth;show()});
+show();wake();
+}
+</script>
+</body>
+</html>
