@@ -52,6 +52,36 @@ These come from the ToIP Main Glossary and eSSIF-Lab, with DTG notes:
   through agents. The ToIP Main Glossary currently says both that a thing "cannot be a party" and that recognised natural
   things "can be parties". That needs raising with the ToIP Concepts and Terminology WG.
 
+## Related threads
+
+Where terms are being decided now:
+- [cred-spec #53](https://github.com/trustoverip/dtgwg-cred-spec/issues/53): the `nodeType` property and its values
+  (`person`, `device`, `service`, `agent`, `VTC`, `VTN`).
+- [cred-tf #36](https://github.com/trustoverip/dtgwg-cred-tf/discussions/36): specifying DTG node types.
+- [trust-tasks-spec #31](https://github.com/trustoverip/dtgwg-trust-tasks-spec/issues/31): outcome rulings (verdict,
+  refusal, indeterminate).
+- [rahp-tf #73](https://github.com/trustoverip/dtgwg-rahp-tf/issues/73) (separating role from actor) and
+  [rahp-tf #83](https://github.com/trustoverip/dtgwg-rahp-tf/issues/83) (retired identifier types).
+- [dtgwg-general #34](https://github.com/trustoverip/dtgwg-general/discussions/34): trust agent.
+- [dtgwg-general #25](https://github.com/trustoverip/dtgwg-general/discussions/25) (agenthood) and
+  [#26](https://github.com/trustoverip/dtgwg-general/discussions/26) (what defines a VTN).
+- [zkp-tf #8](https://github.com/trustoverip/dtgwg-zkp-tf/discussions/8): what counts as a context.
+- cred-tf [#40](https://github.com/trustoverip/dtgwg-cred-tf/discussions/40) (delegation),
+  [#42](https://github.com/trustoverip/dtgwg-cred-tf/discussions/42) (witnessing),
+  [#30](https://github.com/trustoverip/dtgwg-cred-tf/discussions/30) (membership: edge or node) and
+  [#4](https://github.com/trustoverip/dtgwg-cred-tf/discussions/4) (personas and pseudonyms).
+- [htx-tf #11](https://github.com/trustoverip/dtgwg-htx-tf/discussions/11): persona management.
+- trust-tasks-tf [#914](https://github.com/trustoverip/dtgwg-trust-tasks-tf/discussions/914) and
+  [#1367](https://github.com/trustoverip/dtgwg-trust-tasks-tf/discussions/1367): conformance.
+
+Already settled, for the record:
+- correlation scope `pairwise | directed | public` replaced the R/M/C/P-DID names
+  ([cred-tf #41](https://github.com/trustoverip/dtgwg-cred-tf/discussions/41));
+- "Trust Ceremony" ([trust-tasks-tf ADR 0001](https://github.com/trustoverip/dtgwg-trust-tasks-tf/pull/193));
+- one spelling per concept in Trust Tasks ([#907](https://github.com/trustoverip/dtgwg-trust-tasks-tf/pull/907));
+- `issuerScope` ([cred-spec #68](https://github.com/trustoverip/dtgwg-cred-spec/pull/68));
+- the DTG Glossary's origin ([cred-tf #21](https://github.com/trustoverip/dtgwg-cred-tf/discussions/21)).
+
 ## How to comment
 
 - On the approach, and on anything you think is missing: the Discussion linked above.

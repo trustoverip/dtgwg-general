@@ -6,6 +6,30 @@ Every term has exactly one owner: the group whose layer it belongs to. Only the 
 to it (`[[xref]]`) or copies it in unchanged (`[[tref]]`) and adds a usage note. Words that collide get qualified names
 (for example "trust registry", "Type URI registry"). The bare word then becomes a usage note that points to them.
 
+## Scope, and reusing prior work
+
+**One scope for the whole working group.** eSSIF-Lab's
+[Terminology pattern](https://essif-lab.github.io/framework/docs/terms/pattern-terminology) (marked work in progress)
+names what this rule needs:
+- terms are "scoped (which software engineers call 'namespaces')";
+- "every pair (scope, term) refers to precisely one definition";
+- each scope is curated by a single "terms-community".
+
+The proposal is that the **DTG glossary is one scope**, curated by the DTGWG as its terms-community. It covers the
+whole VTI stack (Credentials, Trust Tasks, ZKP, VTI, r-cards, agent names) and the WG's other work (HTX, RAHP). A
+task force can still own a term inside that scope, but nobody gives the same word a second meaning in it. A new term
+proposal states which scope it is for: DTG-wide, layer-specific, or one that belongs in the ToIP Main Glossary.
+
+**Reuse before inventing.** Before defining a term, check what ToIP and eSSIF-Lab have already settled. eSSIF-Lab's
+[pattern list](https://essif-lab.github.io/framework/docs/essifLab-pattern-list) marks three patterns as stable:
+- [Parties, Actors and Actions](https://essif-lab.github.io/framework/docs/terms/pattern-party-actor-action): party,
+  actor, agent, principal, and the difference between acting on behalf of, working for and owning;
+- [Guardianship](https://essif-lab.github.io/framework/docs/terms/pattern-guardianship): guardian and dependent as roles;
+- [Jurisdictions](https://essif-lab.github.io/framework/docs/terms/pattern-jurisdiction).
+
+Others are less mature. Mandates, Delegation and Hiring is still "an idea", so there the DTG's VDC and VAC work is new,
+and could be offered back to ToIP.
+
 ## Where each term lives
 
 | Kind of term | Defined in | In the DTG glossary as | Approved by |
