@@ -49,7 +49,7 @@ reviews every change to its terms.
 ## Steps
 
 1. **Agree the rule and the owner table** at a DTGWG meeting.
-2. **Create `trustoverip/dtgwg-glossary`** from the Spec-Up-T starter pack. Seed it from the Credentials terms folder,
+2. **Set up [`trustoverip/vti-glossary`](https://github.com/trustoverip/vti-glossary)** (created on 4 December 2026) from the Spec-Up-T starter pack. Seed it from the Credentials terms folder,
    which is the most current set, not from the Google Doc. Freeze the Google Doc with a pointer to the new repository.
 3. **Turn copies into references.** The Credentials terms folder repeats most of the DTG Glossary. Each specification
    keeps only the terms it owns, and links to the rest.
@@ -112,7 +112,7 @@ What ToIP tooling offers today:
 
 ## Decisions needed
 
-1. Does the working group adopt one home per term, and create `dtgwg-glossary`? Who are its editors?
+1. Does the working group adopt one home per term in `vti-glossary`? Who are its editors?
 2. Does each task force agree to own only its own terms, and to link to the rest?
 3. Who is the comment steward for Google Doc review rounds?
 4. Will the next version of the white paper use the glossary wording for the VDC, the VMC, persona and principal?
