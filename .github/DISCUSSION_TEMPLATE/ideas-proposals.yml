@@ -37,7 +37,7 @@ body:
         - label: Trust Task Protocols TF
         - label: Agent Names TF
         - label: Risk Assessment & Harms Prevention TF
-        - label: UX TF
+        - label: HTX TF
         - label: Cross-cutting
         - label: Other TF or specs
         - label: I am not sure
