@@ -37,7 +37,7 @@ Discussion: [dtgwg-general #37](https://github.com/trustoverip/dtgwg-general/dis
   - the seams between specifications: flow, ceremony, outcome, binding;
   - assurance and risk vocabulary;
   - registries.
-- **The proposal:** a `dtgwg-glossary` Spec-Up-T repository in which each term has one owner, and every specification
+- **The proposal:** a Spec-Up-T glossary repository, now created as [`vti-glossary`](https://github.com/trustoverip/vti-glossary), in which each term has one owner, and every specification
   links to the owner's definition instead of writing its own.
 
 ## Starting points for the entity model, the first priority (open for discussion)
